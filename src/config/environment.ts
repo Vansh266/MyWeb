@@ -21,8 +21,8 @@ export function resolveAutoSeason(date: Date = new Date()): SeasonType {
   return 'autumn';
 }
 
-export function resolveAutoWeather(season: SeasonType): WeatherType {
-  if (season === 'winter') return 'snowy';
+export function resolveAutoWeather(_season: SeasonType): WeatherType {
+  // Snow is a weather choice, independent of season.
   return 'sunny';
 }
 

@@ -4,8 +4,8 @@
     "maxFileSize": 52428800
   },
   "output": {
-    "filePath": "repomix-output.txt",
-    "style": "plain",
+    "filePath": "repomix-output.xml",
+    "style": "xml",
     "filePathStyle": "target-relative",
     "parsableStyle": false,
     "fileSummary": true,

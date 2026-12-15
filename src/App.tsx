@@ -11,9 +11,27 @@ import {
   usePortfolioStore,
 } from './store/usePortfolioStore';
 
+function WindowIntro() {
+  const introOpacity = usePortfolioStore(s => Math.max(0, 1 - s.scrollProgress * 2.8));
+  return (
+    <div
+      className="window-intro"
+      style={{ opacity: introOpacity }}
+      aria-hidden={introOpacity <= 0.05}
+    >
+      <h1 className="intro-heading">{PORTFOLIO_OWNER.greeting}</h1>
+      <p className="intro-tagline">{PORTFOLIO_OWNER.tagline}</p>
+      <div className="scroll-cue">
+        <span>Scroll to explore</span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const timeOverride = usePortfolioStore((s) => s.timeOverride);
-  const scrollProgress = usePortfolioStore((s) => s.scrollProgress);
+
   const setScrollProgress = usePortfolioStore((s) => s.setScrollProgress);
 
   const effectiveTime = getEffectiveTime(timeOverride);
@@ -45,8 +63,6 @@ export function App() {
     };
   }, [setScrollProgress]);
 
-  const introOpacity = Math.max(0, 1 - scrollProgress * 2.8);
-
   return (
     <div className="app-shell">
       <SceneRoot />
@@ -54,18 +70,7 @@ export function App() {
 
       <main id="main-content" className="scroll-stages" tabIndex={-1}>
         <section className="stage stage-window" aria-label="Open Window View">
-          <div
-            className="window-intro"
-            style={{ opacity: introOpacity }}
-            aria-hidden={introOpacity <= 0.05}
-          >
-            <h1 className="intro-heading">{PORTFOLIO_OWNER.greeting}</h1>
-            <p className="intro-tagline">{PORTFOLIO_OWNER.tagline}</p>
-            <div className="scroll-cue">
-              <span>Scroll to explore</span>
-              <ChevronDown size={16} aria-hidden="true" />
-            </div>
-          </div>
+          <WindowIntro />
         </section>
 
         <section className="stage" aria-label="Interactive Desk" />

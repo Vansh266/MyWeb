@@ -2,7 +2,7 @@ import type { DeskItemConfig, DiaryPage } from '../types/portfolio';
 
 export const PORTFOLIO_OWNER = {
   name: 'VANSH',
-  greeting: "HELLO, I'M VANSH.",
+  greeting: "Hello, I'm Vansh.",
   tagline: 'Welcome to my little corner of the world.',
   role: 'Creative Developer & Builder',
   email: 'vansh@example.com',
@@ -19,7 +19,8 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     type: 'lamp',
     label: 'Desk Lamp',
     description: 'Click to switch warm desk lighting on or off.',
-    position: [-1.42, 0, -0.45],
+    position: [-.98, 0, -.34],
+    compact: { position: [-.32, 0, -.64], scale: .72 },
     rotation: [0, 0.45, 0],
     scale: 1,
     enabled: true,
@@ -30,7 +31,8 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     type: 'clock',
     label: 'Desk Clock',
     description: 'Displays your current local time.',
-    position: [1.35, 0, -0.42],
+    position: [.93, 0, -.38],
+    compact: { position: [.29, 0, -.61], scale: .9 },
     rotation: [0, -0.38, 0],
     scale: 1,
     enabled: true,
@@ -41,7 +43,8 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     type: 'papers',
     label: 'Project Ideas & Notes',
     description: 'Scattered notes: "Project Ideas", "Experiments", and "Things to Build".',
-    position: [1.12, 0, 0.35],
+    position: [.88, 0, .36],
+    compact: { position: [.07, 0, .91], scale: .82 },
     rotation: [0, -0.18, 0],
     scale: 1,
     enabled: true,
@@ -54,7 +57,7 @@ export const DESK_ITEMS: DeskItemConfig[] = [
         'Things to Build — Keyboard-first spatial storytelling toolkit',
         'Sketchbook — Procedural botanicals and cozy desk miniatures',
       ],
-      note: 'Edit these notes anytime in src/config/portfolio.ts.',
+
     },
   },
 ];

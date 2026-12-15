@@ -1,10 +1,11 @@
-import { Html, Text } from '@react-three/drei';
+import { Html, RoundedBox, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import * as THREE from 'three';
 import { usePortfolioStore } from '../store/usePortfolioStore';
 
 export function DiaryBook() {
+  const cover = useTexture('/desk/cover.jpg');
   const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
   const openDiary = usePortfolioStore((s) => s.openDiary);
   const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
@@ -27,7 +28,7 @@ export function DiaryBook() {
 
   return (
     <group
-      position={[0, 0.06, 0.25]}
+      position={[0, .051, 0]}
       onClick={(e) => {
         e.stopPropagation();
         if (!diaryOpen) openDiary(0);
@@ -55,67 +56,30 @@ export function DiaryBook() {
       </mesh>
 
       {/* Leather Spine */}
-      <mesh position={[-0.37, 0.012, 0]} castShadow>
+      <mesh position={[-.37, .012, 0]} rotation-x={Math.PI / 2} castShadow>
         <cylinderGeometry args={[0.038, 0.038, 0.98, 16]} />
         <meshStandardMaterial color="#3d201b" roughness={0.68} />
       </mesh>
 
       {/* Bookmark Ribbon */}
-      <mesh position={[0.14, 0.015, 0.49]} rotation={[0.15, 0, 0]}>
+      <mesh position={[0.14, 0.015, 0.49]} rotation={[.33, 0, 0]}>
         <boxGeometry args={[0.036, 0.004, 0.16]} />
         <meshStandardMaterial color="#b3392b" roughness={0.7} />
       </mesh>
 
       {/* Front Cover (pivots on left spine) */}
       <group ref={coverPivotRef} position={[-0.36, 0.048, 0]}>
-        <mesh position={[0.36, 0, 0]} castShadow receiveShadow>
-          <boxGeometry args={[0.76, 0.024, 0.98]} />
-          <meshStandardMaterial
-            color={hovered ? '#6e3d35' : '#5c322b'}
-            roughness={0.68}
-          />
+        <RoundedBox args={[.76, .024, .98]} radius={.009} smoothness={2} position={[.36, 0, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#622e20" roughness={.8} />
+        </RoundedBox>
+        <mesh position={[.36, .0125, 0]} rotation-x={-Math.PI / 2} receiveShadow>
+          <planeGeometry args={[.745, .965]} />
+          <meshStandardMaterial map={cover} roughness={.84} emissive="#ffad50" emissiveIntensity={hovered ? .065 : 0} />
         </mesh>
-
-        {/* Gold Border Frame */}
-        <mesh position={[0.37, 0.013, 0]}>
-          <boxGeometry args={[0.62, 0.002, 0.84]} />
-          <meshStandardMaterial
-            color="#cfa848"
-            metalness={0.6}
-            roughness={0.4}
-            wireframe
-          />
-        </mesh>
-
-        {/* Gold Embossed Cover Title */}
-        <Text
-          position={[0.38, 0.015, -0.14]}
-          rotation={[-Math.PI / 2, 0, 0]}
-          fontSize={0.075}
-          color="#e8c872"
-          anchorX="center"
-          anchorY="middle"
-          letterSpacing={0.12}
-        >
-          VANSH
-        </Text>
-        <Text
-          position={[0.38, 0.015, -0.02]}
-          rotation={[-Math.PI / 2, 0, 0]}
-          fontSize={0.028}
-          maxWidth={0.55}
-          textAlign="center"
-          color="#dec078"
-          anchorX="center"
-          anchorY="middle"
-          letterSpacing={0.06}
-        >
-          MY JOURNEY, IDEAS & CREATIONS
-        </Text>
       </group>
 
       {hovered && !diaryOpen && (
-        <Html position={[0, 0.25, 0]} center distanceFactor={4}>
+        <Html position={[0, 0.25, 0]} center style={{ pointerEvents: 'none' }}>
           <div className="canvas-tooltip">
             Vansh&apos;s Diary — Click to open
           </div>

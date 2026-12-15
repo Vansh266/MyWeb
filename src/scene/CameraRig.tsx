@@ -1,60 +1,46 @@
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
-import * as THREE from 'three';
+import { MathUtils } from 'three';
 import { usePortfolioStore } from '../store/usePortfolioStore';
+import { useDeskLayout } from './deskLayout';
 
-/**
- * Window is at z = -1.15, y = 1.65.
- * At scrollProgress = 0, camera sits right inside the room looking directly
- * through the open window with curtains framing the left & right edges.
- * At scrollProgress = 1, camera tilts/glides smoothly down to the desk below.
- */
-const WINDOW_POS = new THREE.Vector3(0, 1.65, 0.95);
-const WINDOW_TARGET = new THREE.Vector3(0, 1.62, -6.0);
-
-const DESK_POS = new THREE.Vector3(0, 1.48, 1.55);
-const DESK_TARGET = new THREE.Vector3(0, 0.05, 0.12);
-
-const DIARY_POS = new THREE.Vector3(0, 1.18, 1.15);
-const DIARY_TARGET = new THREE.Vector3(0, 0.06, 0.25);
+const windowView = { y: 1.65, z: .95, pitch: .004 };
+const diaryView = { y: 1.18, z: 1.15, pitch: .894 };
+const { lerp, damp, smoothstep } = MathUtils;
 
 export function CameraRig() {
-  const { camera, size } = useThree();
-  const scrollProgress = usePortfolioStore((s) => s.scrollProgress);
-  const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
-  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+  const { compact, distance } = useDeskLayout();
+  const input = useRef(0);
+  const progress = useRef(0);
+  const focus = useRef(0);
+  const sway = useRef({ x: 0, y: 0 });
 
-  const desiredPos = useRef(new THREE.Vector3().copy(WINDOW_POS));
-  const desiredTarget = useRef(new THREE.Vector3().copy(WINDOW_TARGET));
-  const currentTarget = useRef(new THREE.Vector3().copy(WINDOW_TARGET));
+  useFrame(({ camera, pointer, size }, delta) => {
+    const { scrollProgress, diaryOpen, animationsPaused } = usePortfolioStore.getState();
+    const dt = Math.min(delta, .06);
+    const follow = (a: number, b: number, rate: number) =>
+      animationsPaused ? b : damp(a, b, rate, dt);
 
-  useFrame((state, delta) => {
-    const isMobile = size.width < 640;
-    const mobilePullback = isMobile ? 0.65 : 0;
-
-    if (diaryOpen) {
-      desiredPos.current.copy(DIARY_POS);
-      desiredPos.current.z += mobilePullback * 0.5;
-      desiredTarget.current.copy(DIARY_TARGET);
-    } else {
-      desiredPos.current.lerpVectors(WINDOW_POS, DESK_POS, scrollProgress);
-      desiredPos.current.z += mobilePullback * scrollProgress;
-      desiredTarget.current.lerpVectors(
-        WINDOW_TARGET,
-        DESK_TARGET,
-        scrollProgress
-      );
-    }
-
-    if (!animationsPaused && !diaryOpen) {
-      desiredPos.current.x += state.pointer.x * 0.08;
-      desiredPos.current.y += state.pointer.y * 0.05;
-    }
-
-    const damping = animationsPaused ? 1 : Math.min(1, delta * 5.0);
-    camera.position.lerp(desiredPos.current, damping);
-    currentTarget.current.lerp(desiredTarget.current, damping);
-    camera.lookAt(currentTarget.current);
+    // Smooth one reversible timeline. Interpolate the pitch itself so looking
+    // down doesn't accelerate as the target gets closer to the camera.
+    // Two short filters soften individual mouse-wheel steps as well as stops.
+    input.current = follow(input.current, scrollProgress, 15);
+    progress.current = follow(progress.current, input.current, 13);
+    focus.current = follow(focus.current, diaryOpen ? 1 : 0, 6);
+    const t = smoothstep(progress.current, 0, 1);
+    const f = focus.current;
+    const pitch = compact ? 1.15 : .96;
+    const deskY = distance * Math.sin(pitch) + .05;
+    const deskZ = distance * Math.cos(pitch) + (compact ? .09 : .1);
+    const motion = animationsPaused ? 0 : (1 - t) * (1 - f);
+    sway.current.x = follow(sway.current.x, pointer.x * motion * Math.min(.035, .022 * size.width / size.height), 5);
+    sway.current.y = follow(sway.current.y, pointer.y * motion * .025, 5);
+    camera.position.set(
+      sway.current.x,
+      lerp(lerp(windowView.y, deskY, t), diaryView.y, f) + sway.current.y,
+      lerp(lerp(windowView.z, deskZ, t), diaryView.z, f)
+    );
+    camera.rotation.set(-lerp(lerp(windowView.pitch, pitch, t), diaryView.pitch, f), 0, 0);
   });
 
   return null;

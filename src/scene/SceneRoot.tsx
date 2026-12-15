@@ -36,7 +36,7 @@ export function SceneRoot() {
   const palette = ENVIRONMENT_PALETTES[timeOfDay];
 
   const isStormy = weather === 'stormy';
-  const sunMultiplier = isStormy ? 0.45 : weather === 'cloudy' ? 0.7 : 1;
+  const sunMultiplier = isStormy ? 0.32 : weather === 'sunny' ? 1.65 : 0.65;
 
   return (
     <div className="canvas-container" aria-hidden="true">
@@ -61,6 +61,9 @@ export function SceneRoot() {
           />
           <directionalLight
             position={[-3.5, 5.5, -4.5]}
+            shadow-normalBias={0.004}
+            shadow-intensity={.68}
+            shadow-radius={3}
             color={palette.sunColor}
             intensity={palette.sunIntensity * sunMultiplier}
             castShadow
@@ -73,6 +76,7 @@ export function SceneRoot() {
             shadow-camera-top={4}
             shadow-camera-bottom={-4}
           />
+          <directionalLight position={[-4, 1, 2]} color={palette.windowGlow} intensity={palette.isDarkTheme ? .65 : 1.55} />
           <hemisphereLight
             args={[
               palette.windowGlow,

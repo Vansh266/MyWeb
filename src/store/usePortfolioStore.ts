@@ -29,16 +29,15 @@ interface PortfolioState {
   toggleAnimationsPaused: () => void;
 }
 
-const initialTime = resolveAutoTimeOfDay();
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
-  timeOverride: 'auto',
+  timeOverride: 'afternoon',
   weatherOverride: 'auto',
   seasonOverride: 'auto',
-  lampOn: initialTime === 'night' || initialTime === 'evening',
+  lampOn: false,
   diaryOpen: false,
   activePageIndex: 0,
   inspectedItemId: null,

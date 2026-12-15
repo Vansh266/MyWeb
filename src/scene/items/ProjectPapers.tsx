@@ -1,75 +1,49 @@
-import { Html } from '@react-three/drei';
+import { Shadow, useCursor, useTexture } from '@react-three/drei';
 import { useState } from 'react';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 
-interface ProjectPapersProps {
-  config: DeskItemConfig;
-}
-
-export function ProjectPapers({ config }: ProjectPapersProps) {
-  const setInspectedItemId = usePortfolioStore((s) => s.setInspectedItemId);
+export function ProjectPapers({ config }: { config: DeskItemConfig }) {
+  const inspect = usePortfolioStore(s => s.setInspectedItemId);
   const [hovered, setHovered] = useState(false);
+  const ideas = useTexture('/desk/ideas.jpg');
+  useCursor(hovered);
 
   return (
-    <group
-      position={[
-        config.position[0],
-        config.position[1] + (hovered ? 0.025 : 0),
-        config.position[2],
-      ]}
-      rotation={config.rotation ?? [0, 0, 0]}
-      onClick={(e) => {
-        e.stopPropagation();
-        setInspectedItemId(config.id);
-      }}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHovered(true);
-        document.body.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        document.body.style.cursor = 'auto';
-      }}
-    >
-      {/* Bottom Sheet */}
-      <mesh position={[0, 0.008, 0]} rotation={[0, 0.08, 0]} receiveShadow castShadow>
-        <boxGeometry args={[0.42, 0.012, 0.56]} />
-        <meshStandardMaterial color="#ede6d6" roughness={0.9} />
-      </mesh>
-      {/* Middle Sheet */}
-      <mesh position={[0.01, 0.02, -0.01]} rotation={[0, -0.05, 0]} receiveShadow castShadow>
-        <boxGeometry args={[0.42, 0.012, 0.56]} />
-        <meshStandardMaterial color="#f5efe2" roughness={0.9} />
-      </mesh>
-      {/* Top Sheet with ink lines */}
-      <group position={[-0.005, 0.032, 0.005]} rotation={[0, 0.03, 0]}>
-        <mesh receiveShadow castShadow>
-          <boxGeometry args={[0.42, 0.012, 0.56]} />
-          <meshStandardMaterial color="#fbf8f1" roughness={0.85} />
+    <group position={config.position} rotation={config.rotation} scale={config.scale}
+      onClick={e => { e.stopPropagation(); inspect(config.id); }}
+      onPointerOver={e => { e.stopPropagation(); setHovered(true); }}
+      onPointerOut={() => setHovered(false)}>
+      <Shadow position={[.01, .001, .015]} scale={[.68, .86, 1]} opacity={.55} />
+      {[.24, -.13, 0].map((angle, i) => (
+        <mesh key={angle} position={[0, .005 + i * .008, 0]} rotation-y={angle} receiveShadow castShadow>
+          <boxGeometry args={[.435, .007, .58]} />
+          <meshStandardMaterial color={i ? '#f4e2bb' : '#c6a477'} />
         </mesh>
-        {/* Title bar */}
-        <mesh position={[0, 0.007, -0.18]}>
-          <boxGeometry args={[0.26, 0.002, 0.025]} />
-          <meshStandardMaterial color="#4a5568" />
+      ))}
+      <mesh position={[0, .025, 0]} rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[.435, .58]} />
+        <meshStandardMaterial map={ideas} color="#dfd6cd" roughness={1} emissive="#ffce87" emissiveIntensity={hovered ? .13 : 0} />
+      </mesh>
+      {/* Lacquered sketch pencil resting across the lower margin. */}
+      <group position={[.035, .038, .205]} rotation-z={Math.PI / 2} rotation-y={.1}>
+        <mesh castShadow>
+          <cylinderGeometry args={[.013, .013, .35, 6]} />
+          <meshStandardMaterial color="#255852" />
         </mesh>
-        {/* Faux handwritten lines */}
-        {[-0.08, -0.02, 0.04, 0.1, 0.16].map((zOffset, idx) => (
-          <mesh key={idx} position={[-0.02, 0.007, zOffset]}>
-            <boxGeometry args={[0.3 - (idx % 2) * 0.06, 0.002, 0.012]} />
-            <meshStandardMaterial color="#718096" />
-          </mesh>
-        ))}
+        <mesh position={[0, .196, 0]}>
+          <coneGeometry args={[.013, .045, 8]} />
+          <meshStandardMaterial color="#edbf82" />
+        </mesh>
+        <mesh position={[0, .218, 0]}>
+          <coneGeometry args={[.004, .014, 8]} />
+          <meshStandardMaterial color="#36261e" />
+        </mesh>
+        <mesh position={[0, -.17, 0]}>
+          <cylinderGeometry args={[.014, .014, .034, 12]} />
+          <meshStandardMaterial color="#cc964c" metalness={.3} />
+        </mesh>
       </group>
-
-      {hovered && (
-        <Html position={[0, 0.22, 0]} center distanceFactor={5}>
-          <div className="canvas-tooltip">
-            {config.label} (click to read)
-          </div>
-        </Html>
-      )}
     </group>
   );
 }

@@ -10,7 +10,7 @@ function makeCanvas(width: number, height: number) {
 
 let cachedWood: THREE.CanvasTexture | null = null;
 let cachedLinen: THREE.CanvasTexture | null = null;
-let cachedMeadow: THREE.CanvasTexture | null = null;
+
 
 /**
  * Generates a warm, hand-painted oak/cedar wood grain texture.
@@ -19,7 +19,7 @@ export function getWoodTexture(): THREE.CanvasTexture {
   if (cachedWood) return cachedWood;
   const { canvas, ctx } = makeCanvas(256, 256);
   if (ctx) {
-    ctx.fillStyle = '#8b5e3c';
+    ctx.fillStyle = '#d69b63';
     ctx.fillRect(0, 0, 256, 256);
 
     for (let i = 0; i < 90; i++) {
@@ -66,42 +66,8 @@ export function getLinenTexture(): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 5);
+  tex.repeat.set(1, 5);
   tex.colorSpace = THREE.SRGBColorSpace;
   cachedLinen = tex;
-  return tex;
-}
-
-/**
- * Generates an impressionist gouache meadow brushstroke texture.
- */
-export function getMeadowTexture(): THREE.CanvasTexture {
-  if (cachedMeadow) return cachedMeadow;
-  const { canvas, ctx } = makeCanvas(256, 256);
-  if (ctx) {
-    ctx.fillStyle = '#68ad44';
-    ctx.fillRect(0, 0, 256, 256);
-
-    const strokes = [
-      'rgba(128, 194, 72, 0.32)',
-      'rgba(74, 138, 52, 0.28)',
-      'rgba(182, 209, 92, 0.22)',
-      'rgba(58, 110, 46, 0.22)',
-    ];
-    for (let i = 0; i < 420; i++) {
-      ctx.fillStyle = strokes[i % strokes.length];
-      const x = ((i * 73) % 256);
-      const y = ((i * 137) % 256);
-      const w = 6 + (i % 12);
-      const h = 3 + (i % 5);
-      ctx.fillRect(x, y, w, h);
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(6, 6);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  cachedMeadow = tex;
   return tex;
 }

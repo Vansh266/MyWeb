@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  NotebookPen,
   Cloud,
   CloudLightning,
   CloudRain,
@@ -9,10 +10,13 @@ import {
   Pause,
   Play,
   Snowflake,
+  SlidersHorizontal,
   Sun,
   Sunrise,
   Sunset,
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { DESK_ITEMS } from '../config/portfolio';
 import {
   getEffectiveSeason,
   getEffectiveTime,
@@ -21,7 +25,32 @@ import {
 } from '../store/usePortfolioStore';
 import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
 
+const notes = DESK_ITEMS.find(item => item.type === 'papers' && item.enabled);
+
+function DeskControls() {
+  const inspect = usePortfolioStore(s => s.setInspectedItemId);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+  return (
+    <>
+      <time className="hud-btn desk-time" aria-label={`Local time ${now.toLocaleTimeString()}`}>
+        {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+      </time>
+      {notes && (
+        <button className="hud-btn" type="button" onClick={() => inspect(notes.id)} aria-label={notes.label}>
+          <NotebookPen size={16} aria-hidden="true" />
+          <span>Notes</span>
+        </button>
+      )}
+    </>
+  );
+}
+
 export function HudControls() {
+  const atDesk = usePortfolioStore(s => s.scrollProgress > .86);
   const timeOverride = usePortfolioStore((s) => s.timeOverride);
   const weatherOverride = usePortfolioStore((s) => s.weatherOverride);
   const seasonOverride = usePortfolioStore((s) => s.seasonOverride);
@@ -106,66 +135,74 @@ export function HudControls() {
       </a>
 
       <nav className="hud-bar" aria-label="Environment and diary controls">
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={cycleTime}
-          aria-label={`Time of day: ${
-            timeOverride === 'auto' ? `Auto (${effectiveTime})` : timeOverride
-          }. Click to switch.`}
-        >
-          <TimeIcon size={15} aria-hidden="true" />
-          <span>
-            {timeOverride === 'auto' ? `Auto · ${effectiveTime}` : timeOverride}
-          </span>
-        </button>
+        {atDesk && <DeskControls />}
+        <details className="environment">
+          <summary className="hud-btn" aria-label="Environment settings">
+            <SlidersHorizontal size={17} />
+          </summary>
+          <div className="environment-options">
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={cycleTime}
+              aria-label={`Time of day: ${
+                timeOverride === 'auto' ? `Auto (${effectiveTime})` : timeOverride
+              }. Click to switch.`}
+            >
+              <TimeIcon size={15} aria-hidden="true" />
+              <span>
+                {timeOverride === 'auto' ? `Auto · ${effectiveTime}` : timeOverride}
+              </span>
+            </button>
 
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={cycleWeather}
-          aria-label={`Weather: ${
-            weatherOverride === 'auto'
-              ? `Auto (${effectiveWeather})`
-              : weatherOverride
-          }. Click to switch.`}
-        >
-          <WeatherIcon size={15} aria-hidden="true" />
-          <span>
-            {weatherOverride === 'auto'
-              ? `Auto · ${effectiveWeather}`
-              : weatherOverride}
-          </span>
-        </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={cycleWeather}
+              aria-label={`Weather: ${
+                weatherOverride === 'auto'
+                  ? `Auto (${effectiveWeather})`
+                  : weatherOverride
+              }. Click to switch.`}
+            >
+              <WeatherIcon size={15} aria-hidden="true" />
+              <span>
+                {weatherOverride === 'auto'
+                  ? `Auto · ${effectiveWeather}`
+                  : weatherOverride}
+              </span>
+            </button>
 
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={cycleSeason}
-          aria-label={`Season: ${
-            seasonOverride === 'auto'
-              ? `Auto (${effectiveSeason})`
-              : seasonOverride
-          }. Click to switch.`}
-        >
-          <Leaf size={15} aria-hidden="true" />
-          <span>
-            {seasonOverride === 'auto'
-              ? `Auto · ${effectiveSeason}`
-              : seasonOverride}
-          </span>
-        </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={cycleSeason}
+              aria-label={`Season: ${
+                seasonOverride === 'auto'
+                  ? `Auto (${effectiveSeason})`
+                  : seasonOverride
+              }. Click to switch.`}
+            >
+              <Leaf size={15} aria-hidden="true" />
+              <span>
+                {seasonOverride === 'auto'
+                  ? `Auto · ${effectiveSeason}`
+                  : seasonOverride}
+              </span>
+            </button>
 
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={toggleLamp}
-          aria-pressed={lampOn}
-        >
-          <LampDesk size={15} aria-hidden="true" />
-          <span>Lamp {lampOn ? 'On' : 'Off'}</span>
-        </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={toggleLamp}
+              aria-pressed={lampOn}
+            >
+              <LampDesk size={15} aria-hidden="true" />
+              <span>Lamp {lampOn ? 'On' : 'Off'}</span>
+            </button>
 
+          </div>
+        </details>
         <button
           type="button"
           className="hud-btn"

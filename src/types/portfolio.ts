@@ -53,6 +53,7 @@ export interface DeskItemConfig {
   position: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  compact?: { position: [number, number, number]; scale: number };
   enabled: boolean;
   interactive?: boolean;
   modelPath?: string;

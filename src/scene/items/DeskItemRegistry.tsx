@@ -1,3 +1,4 @@
+import { useDeskLayout } from '../deskLayout';
 import { DESK_ITEMS } from '../../config/portfolio';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
@@ -25,11 +26,13 @@ function CustomDeskItem({ config }: { config: DeskItemConfig }) {
 }
 
 export function DeskItemRegistry() {
+  const { compact } = useDeskLayout();
   const enabledItems = DESK_ITEMS.filter((item) => item.enabled);
 
   return (
     <group>
-      {enabledItems.map((item) => {
+      {enabledItems.map((base) => {
+        const item = compact && base.compact ? { ...base, ...base.compact } : base;
         switch (item.type) {
           case 'lamp':
             return <DeskLamp key={item.id} config={item} />;
