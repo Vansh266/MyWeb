@@ -1,0 +1,3880 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.svg
+  icons.svg
+src/
+  assets/
+    hero.png
+    react.svg
+    vite.svg
+  components/
+    DiaryReaderOverlay.tsx
+    HudControls.tsx
+    ItemInspectorModal.tsx
+  config/
+    environment.ts
+    portfolio.ts
+  scene/
+    items/
+      DeskClock.tsx
+      DeskItemRegistry.tsx
+      DeskLamp.tsx
+      ProjectPapers.tsx
+    window/
+      CountrysideLandscape.tsx
+      painterlyTextures.ts
+      SkyAndClouds.tsx
+    CameraRig.tsx
+    DeskScene.tsx
+    DiaryBook.tsx
+    SceneRoot.tsx
+    WeatherParticles.tsx
+    WindowView.tsx
+  store/
+    usePortfolioStore.ts
+  types/
+    portfolio.ts
+  App.css
+  App.tsx
+  index.css
+  main.tsx
+.gitignore
+.oxlintrc.json
+index.html
+package.json
+README.md
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="public/icons.svg">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/assets/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="src/components/DiaryReaderOverlay.tsx">
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { DIARY_PAGES } from '../config/portfolio';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+
+export function DiaryReaderOverlay() {
+  const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
+  const activePageIndex = usePortfolioStore((s) => s.activePageIndex);
+  const closeDiary = usePortfolioStore((s) => s.closeDiary);
+  const setActivePageIndex = usePortfolioStore((s) => s.setActivePageIndex);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (diaryOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!diaryOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [diaryOpen]);
+
+  useEffect(() => {
+    if (!diaryOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' && activePageIndex < DIARY_PAGES.length - 1) {
+        setActivePageIndex(activePageIndex + 1);
+      } else if (e.key === 'ArrowLeft' && activePageIndex > 0) {
+        setActivePageIndex(activePageIndex - 1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [diaryOpen, activePageIndex, setActivePageIndex]);
+
+  const page = DIARY_PAGES[activePageIndex] ?? DIARY_PAGES[0];
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="diary-dialog"
+      aria-labelledby="diary-page-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        closeDiary();
+      }}
+    >
+      <div className="diary-paper">
+        <div className="diary-topbar">
+          <button
+            type="button"
+            className="diary-toc-btn"
+            onClick={() => setActivePageIndex(0)}
+            disabled={activePageIndex === 0}
+          >
+            <BookOpen size={15} aria-hidden="true" />
+            <span>Contents</span>
+          </button>
+
+          <span className="diary-page-indicator">
+            Page {activePageIndex + 1} of {DIARY_PAGES.length} · Use ← → keys
+          </span>
+
+          <button
+            type="button"
+            className="diary-close-btn"
+            onClick={closeDiary}
+            aria-label="Close diary and return to desk"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <article className="diary-body">
+          {page.numberLabel && (
+            <span className="diary-year">Chapter {page.numberLabel}</span>
+          )}
+          <h2 id="diary-page-title" className="diary-title">
+            {page.title}
+          </h2>
+          {page.subtitle && <p className="diary-subtitle">{page.subtitle}</p>}
+          <p className="diary-summary">{page.summary}</p>
+
+          {/* 00. CONTENTS */}
+          {page.kind === 'toc' && (
+            <nav aria-label="Diary Table of Contents">
+              <ol className="diary-toc-list">
+                {DIARY_PAGES.map((entry, idx) => {
+                  if (idx === 0) return null;
+                  return (
+                    <li key={entry.id}>
+                      <button
+                        type="button"
+                        className="diary-toc-link"
+                        onClick={() => setActivePageIndex(idx)}
+                      >
+                        <span className="toc-index">
+                          {entry.numberLabel ?? `0${idx}`}
+                        </span>
+                        <span className="toc-name">{entry.title}</span>
+                        <span className="toc-kind">{entry.subtitle}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          )}
+
+          {/* 01. PROJECTS */}
+          {page.projects && (
+            <div className="diary-section-stack">
+              {page.projects.map((proj) => (
+                <section key={proj.title} className="diary-card-item">
+                  <h3 className="diary-item-heading">{proj.title}</h3>
+                  <p className="diary-item-meta">{proj.role}</p>
+                  <p className="diary-item-desc">{proj.description}</p>
+                  <ul className="diary-tags" aria-label="Technologies">
+                    {proj.technologies.map((tech) => (
+                      <li key={tech} className="diary-tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="diary-links-row">
+                    {proj.githubUrl && (
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="diary-external-link"
+                      >
+                        <span>GitHub</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="diary-external-link"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {/* 02 & 03. EXPERIENCE / ACHIEVEMENTS */}
+          {page.entries && (
+            <div className="diary-section-stack">
+              {page.entries.map((entry) => (
+                <section key={entry.title} className="diary-card-item">
+                  <h3 className="diary-item-heading">{entry.title}</h3>
+                  {(entry.organization || entry.period) && (
+                    <p className="diary-item-meta">
+                      {[entry.organization, entry.period]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  )}
+                  <p className="diary-item-desc">{entry.description}</p>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {/* 04. SKILLS & TOOLS */}
+          {page.skillGroups && (
+            <div className="diary-section-stack">
+              {page.skillGroups.map((group) => (
+                <section key={group.category} className="diary-card-item">
+                  <h3 className="diary-item-heading">{group.category}</h3>
+                  <ul className="diary-tags">
+                    {group.items.map((skill) => (
+                      <li key={skill} className="diary-tag">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {/* 05. ABOUT ME */}
+          {page.highlights && page.highlights.length > 0 && (
+            <ul className="diary-highlights">
+              {page.highlights.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          )}
+
+          {/* 06. CONTACT */}
+          {page.contacts && (
+            <ul className="diary-toc-list">
+              {page.contacts.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    target={c.href.startsWith('http') ? '_blank' : undefined}
+                    rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
+                    className="diary-toc-link"
+                  >
+                    <span className="toc-index">{c.label}</span>
+                    <span className="toc-name">{c.value}</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+
+        <footer className="diary-footer">
+          <button
+            type="button"
+            className="diary-nav-btn"
+            onClick={() => setActivePageIndex(Math.max(0, activePageIndex - 1))}
+            disabled={activePageIndex === 0}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Previous</span>
+          </button>
+
+          <button
+            type="button"
+            className="diary-nav-btn"
+            onClick={() =>
+              setActivePageIndex(
+                Math.min(DIARY_PAGES.length - 1, activePageIndex + 1)
+              )
+            }
+            disabled={activePageIndex === DIARY_PAGES.length - 1}
+          >
+            <span>Next</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </footer>
+      </div>
+    </dialog>
+  );
+}
+</file>
+
+<file path="src/components/HudControls.tsx">
+import {
+  BookOpen,
+  Cloud,
+  CloudLightning,
+  CloudRain,
+  LampDesk,
+  Leaf,
+  Moon,
+  Pause,
+  Play,
+  Snowflake,
+  Sun,
+  Sunrise,
+  Sunset,
+} from 'lucide-react';
+import {
+  getEffectiveSeason,
+  getEffectiveTime,
+  getEffectiveWeather,
+  usePortfolioStore,
+} from '../store/usePortfolioStore';
+import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
+
+export function HudControls() {
+  const timeOverride = usePortfolioStore((s) => s.timeOverride);
+  const weatherOverride = usePortfolioStore((s) => s.weatherOverride);
+  const seasonOverride = usePortfolioStore((s) => s.seasonOverride);
+  const lampOn = usePortfolioStore((s) => s.lampOn);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+
+  const setTimeOverride = usePortfolioStore((s) => s.setTimeOverride);
+  const setWeatherOverride = usePortfolioStore((s) => s.setWeatherOverride);
+  const setSeasonOverride = usePortfolioStore((s) => s.setSeasonOverride);
+  const toggleLamp = usePortfolioStore((s) => s.toggleLamp);
+  const openDiary = usePortfolioStore((s) => s.openDiary);
+  const toggleAnimationsPaused = usePortfolioStore(
+    (s) => s.toggleAnimationsPaused
+  );
+
+  const effectiveTime = getEffectiveTime(timeOverride);
+  const effectiveSeason = getEffectiveSeason(seasonOverride);
+  const effectiveWeather = getEffectiveWeather(weatherOverride, effectiveSeason);
+
+  const cycleTime = () => {
+    const order: Array<'auto' | TimeOfDay> = [
+      'auto',
+      'morning',
+      'afternoon',
+      'evening',
+      'night',
+    ];
+    setTimeOverride(order[(order.indexOf(timeOverride) + 1) % order.length]);
+  };
+
+  const cycleWeather = () => {
+    const order: Array<'auto' | WeatherType> = [
+      'auto',
+      'sunny',
+      'cloudy',
+      'rainy',
+      'stormy',
+      'snowy',
+    ];
+    setWeatherOverride(
+      order[(order.indexOf(weatherOverride) + 1) % order.length]
+    );
+  };
+
+  const cycleSeason = () => {
+    const order: Array<'auto' | SeasonType> = [
+      'auto',
+      'spring',
+      'summer',
+      'autumn',
+      'winter',
+    ];
+    setSeasonOverride(
+      order[(order.indexOf(seasonOverride) + 1) % order.length]
+    );
+  };
+
+  const TimeIcon =
+    effectiveTime === 'night'
+      ? Moon
+      : effectiveTime === 'morning'
+      ? Sunrise
+      : effectiveTime === 'evening'
+      ? Sunset
+      : Sun;
+
+  const WeatherIcon =
+    effectiveWeather === 'snowy'
+      ? Snowflake
+      : effectiveWeather === 'rainy'
+      ? CloudRain
+      : effectiveWeather === 'stormy'
+      ? CloudLightning
+      : effectiveWeather === 'cloudy'
+      ? Cloud
+      : Sun;
+
+  return (
+    <header className="hud-header">
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to portfolio content
+      </a>
+
+      <nav className="hud-bar" aria-label="Environment and diary controls">
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={cycleTime}
+          aria-label={`Time of day: ${
+            timeOverride === 'auto' ? `Auto (${effectiveTime})` : timeOverride
+          }. Click to switch.`}
+        >
+          <TimeIcon size={15} aria-hidden="true" />
+          <span>
+            {timeOverride === 'auto' ? `Auto · ${effectiveTime}` : timeOverride}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={cycleWeather}
+          aria-label={`Weather: ${
+            weatherOverride === 'auto'
+              ? `Auto (${effectiveWeather})`
+              : weatherOverride
+          }. Click to switch.`}
+        >
+          <WeatherIcon size={15} aria-hidden="true" />
+          <span>
+            {weatherOverride === 'auto'
+              ? `Auto · ${effectiveWeather}`
+              : weatherOverride}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={cycleSeason}
+          aria-label={`Season: ${
+            seasonOverride === 'auto'
+              ? `Auto (${effectiveSeason})`
+              : seasonOverride
+          }. Click to switch.`}
+        >
+          <Leaf size={15} aria-hidden="true" />
+          <span>
+            {seasonOverride === 'auto'
+              ? `Auto · ${effectiveSeason}`
+              : seasonOverride}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={toggleLamp}
+          aria-pressed={lampOn}
+        >
+          <LampDesk size={15} aria-hidden="true" />
+          <span>Lamp {lampOn ? 'On' : 'Off'}</span>
+        </button>
+
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={() => openDiary(0)}
+        >
+          <BookOpen size={15} aria-hidden="true" />
+          <span>Diary</span>
+        </button>
+
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={toggleAnimationsPaused}
+          aria-label={
+            animationsPaused ? 'Play scene animations' : 'Pause scene animations'
+          }
+        >
+          {animationsPaused ? (
+            <Play size={15} aria-hidden="true" />
+          ) : (
+            <Pause size={15} aria-hidden="true" />
+          )}
+          <span>{animationsPaused ? 'Play' : 'Pause'}</span>
+        </button>
+      </nav>
+    </header>
+  );
+}
+</file>
+
+<file path="src/components/ItemInspectorModal.tsx">
+import { X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { DESK_ITEMS } from '../config/portfolio';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+
+export function ItemInspectorModal() {
+  const inspectedItemId = usePortfolioStore((s) => s.inspectedItemId);
+  const setInspectedItemId = usePortfolioStore((s) => s.setInspectedItemId);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const item = DESK_ITEMS.find((i) => i.id === inspectedItemId);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (item && !dialog.open) {
+      dialog.showModal();
+    } else if (!item && dialog.open) {
+      dialog.close();
+    }
+  }, [item]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="item-dialog"
+      aria-labelledby="item-modal-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        setInspectedItemId(null);
+      }}
+    >
+      {item && (
+        <div className="item-paper">
+          <div className="diary-topbar">
+            <h2 id="item-modal-title" className="item-title">
+              {item.details?.title ?? item.label}
+            </h2>
+            <button
+              type="button"
+              className="diary-close-btn"
+              onClick={() => setInspectedItemId(null)}
+              aria-label="Close item details"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <p className="item-desc">{item.description}</p>
+          {item.details?.items && (
+            <ul className="diary-highlights">
+              {item.details.items.map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+          )}
+          {item.details?.note && <p className="item-note">{item.details.note}</p>}
+        </div>
+      )}
+    </dialog>
+  );
+}
+</file>
+
+<file path="src/config/environment.ts">
+import type {
+  EnvironmentPalette,
+  SeasonType,
+  TimeOfDay,
+  WeatherType,
+} from '../types/portfolio';
+
+export function resolveAutoTimeOfDay(date: Date = new Date()): TimeOfDay {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 11) return 'morning';
+  if (hour >= 11 && hour < 17) return 'afternoon';
+  if (hour >= 17 && hour < 20) return 'evening';
+  return 'night';
+}
+
+export function resolveAutoSeason(date: Date = new Date()): SeasonType {
+  const month = date.getMonth();
+  if (month === 11 || month <= 1) return 'winter';
+  if (month >= 2 && month <= 4) return 'spring';
+  if (month >= 5 && month <= 7) return 'summer';
+  return 'autumn';
+}
+
+export function resolveAutoWeather(season: SeasonType): WeatherType {
+  if (season === 'winter') return 'snowy';
+  return 'sunny';
+}
+
+export const ENVIRONMENT_PALETTES: Record<TimeOfDay, EnvironmentPalette> = {
+  morning: {
+    skyTop: '#2c82d6',
+    skyBottom: '#f7d8b5',
+    fogColor: '#e8d8c5',
+    sunColor: '#ffe0b2',
+    sunIntensity: 1.55,
+    ambientColor: '#cde0f5',
+    ambientIntensity: 0.78,
+    windowGlow: '#ffe6c7',
+    isDarkTheme: false,
+  },
+  afternoon: {
+    skyTop: '#0d7fd8',
+    skyBottom: '#b8e7ff',
+    fogColor: '#bfe6f7',
+    sunColor: '#fff6dc',
+    sunIntensity: 2.15,
+    ambientColor: '#d9f0ff',
+    ambientIntensity: 0.9,
+    windowGlow: '#fff9ea',
+    isDarkTheme: false,
+  },
+  evening: {
+    skyTop: '#2d2b5f',
+    skyBottom: '#ff8a5b',
+    fogColor: '#d47c6a',
+    sunColor: '#ff9666',
+    sunIntensity: 1.35,
+    ambientColor: '#a67b9c',
+    ambientIntensity: 0.58,
+    windowGlow: '#ffad7d',
+    isDarkTheme: true,
+  },
+  night: {
+    skyTop: '#070c1c',
+    skyBottom: '#182b4d',
+    fogColor: '#0f1a33',
+    sunColor: '#a8c5ff',
+    sunIntensity: 0.48,
+    ambientColor: '#2c4166',
+    ambientIntensity: 0.34,
+    windowGlow: '#2c4875',
+    isDarkTheme: true,
+  },
+};
+</file>
+
+<file path="src/config/portfolio.ts">
+import type { DeskItemConfig, DiaryPage } from '../types/portfolio';
+
+export const PORTFOLIO_OWNER = {
+  name: 'VANSH',
+  greeting: "HELLO, I'M VANSH.",
+  tagline: 'Welcome to my little corner of the world.',
+  role: 'Creative Developer & Builder',
+  email: 'vansh@example.com',
+};
+
+/**
+ * Modular Desk Items Registry
+ * ---------------------------
+ * Add, remove, reposition, or toggle `enabled` / `interactive` for any desk object.
+ */
+export const DESK_ITEMS: DeskItemConfig[] = [
+  {
+    id: 'desk-lamp',
+    type: 'lamp',
+    label: 'Desk Lamp',
+    description: 'Click to switch warm desk lighting on or off.',
+    position: [-1.42, 0, -0.45],
+    rotation: [0, 0.45, 0],
+    scale: 1,
+    enabled: true,
+    interactive: true,
+  },
+  {
+    id: 'desk-clock',
+    type: 'clock',
+    label: 'Desk Clock',
+    description: 'Displays your current local time.',
+    position: [1.35, 0, -0.42],
+    rotation: [0, -0.38, 0],
+    scale: 1,
+    enabled: true,
+    interactive: true,
+  },
+  {
+    id: 'project-ideas-papers',
+    type: 'papers',
+    label: 'Project Ideas & Notes',
+    description: 'Scattered notes: "Project Ideas", "Experiments", and "Things to Build".',
+    position: [1.12, 0, 0.35],
+    rotation: [0, -0.18, 0],
+    scale: 1,
+    enabled: true,
+    interactive: true,
+    details: {
+      title: 'Project Ideas • Experiments • Things to Build',
+      items: [
+        'Project Ideas — Interactive WebGL room with live weather & ambient soundscapes',
+        'Experiments — Painterly Ghibli-inspired GLSL foliage & cloud shaders',
+        'Things to Build — Keyboard-first spatial storytelling toolkit',
+        'Sketchbook — Procedural botanicals and cozy desk miniatures',
+      ],
+      note: 'Edit these notes anytime in src/config/portfolio.ts.',
+    },
+  },
+];
+
+/**
+ * Diary Pages
+ * -----------
+ * Page 0 is CONTENTS (primary navigation).
+ * Pages 1..6 correspond to 01 Projects through 06 Contact.
+ */
+export const DIARY_PAGES: DiaryPage[] = [
+  {
+    id: 'contents',
+    kind: 'toc',
+    title: 'CONTENTS',
+    subtitle: 'VANSH — MY JOURNEY, IDEAS & CREATIONS',
+    summary:
+      'Select any chapter below to jump directly to that page, or use the arrows to turn pages.',
+  },
+  {
+    id: 'projects',
+    kind: 'projects',
+    numberLabel: '01',
+    title: 'Projects',
+    subtitle: 'Selected Builds & Experiments',
+    summary: 'A curated collection of interactive web, 3D, and software projects.',
+    projects: [
+      {
+        title: 'A World of My Own (3D Portfolio)',
+        description:
+          'An immersive Studio Ghibli-inspired 3D room with a time- and weather-reactive window view, scroll-driven camera, and interactive diary.',
+        role: 'Creator, 3D Scene Architect & Frontend Engineer',
+        technologies: ['React', 'Three.js', 'React Three Fiber', 'TypeScript', 'Zustand'],
+        githubUrl: 'https://github.com',
+        liveUrl: 'https://example.com',
+      },
+      {
+        title: 'Painterly Shader Sketchbook',
+        description:
+          'Custom GLSL experiments exploring drifting cumulus clouds, wind-driven cloth, and stylized sunlight.',
+        role: 'Graphics & Shader Developer',
+        technologies: ['GLSL', 'WebGL', 'Three.js'],
+        githubUrl: 'https://github.com',
+      },
+    ],
+  },
+  {
+    id: 'experience',
+    kind: 'experience',
+    numberLabel: '02',
+    title: 'Experience',
+    subtitle: 'Leadership, Teams & Activities',
+    summary: 'Roles where I built products, mentored peers, and collaborated with teams.',
+    entries: [
+      {
+        title: 'Technical Lead / Builder',
+        organization: 'College Tech & Design Collective',
+        period: '2025 — Present',
+        description:
+          'Led frontend and interactive web workshops, coordinated student project teams, and shipped campus web tools.',
+      },
+      {
+        title: 'Open Source & Hackathon Contributor',
+        organization: 'Community Projects',
+        period: '2024 — Present',
+        description:
+          'Collaborated in fast-paced team sprints to prototype creative web apps and accessible UI components.',
+      },
+    ],
+  },
+  {
+    id: 'achievements',
+    kind: 'achievements',
+    numberLabel: '03',
+    title: 'Achievements',
+    subtitle: 'Competitions & Recognitions',
+    summary: 'Milestones and recognitions earned along the way.',
+    entries: [
+      {
+        title: 'Hackathon Finalist — Creative Web Track',
+        period: '2025',
+        description: 'Recognized for crafting an interactive 3D storytelling prototype.',
+      },
+      {
+        title: 'Best UI / Experience Mention',
+        period: '2024',
+        description: 'Awarded for accessible, responsive design and smooth micro-interactions.',
+      },
+    ],
+  },
+  {
+    id: 'skills',
+    kind: 'skills',
+    numberLabel: '04',
+    title: 'Skills & Tools',
+    subtitle: 'Languages, Frameworks & Craft',
+    summary: 'Technologies and creative tools I use to bring ideas to life.',
+    skillGroups: [
+      {
+        category: 'Languages',
+        items: ['TypeScript', 'JavaScript', 'Python', 'HTML / CSS', 'GLSL'],
+      },
+      {
+        category: 'Frameworks & 3D',
+        items: ['React', 'Three.js', 'React Three Fiber', 'Drei', 'Vite', 'Zustand'],
+      },
+      {
+        category: 'Design & Creative',
+        items: ['Blender', 'Figma', 'UI/UX Prototyping', 'Accessibility (WCAG)'],
+      },
+    ],
+  },
+  {
+    id: 'about',
+    kind: 'about',
+    numberLabel: '05',
+    title: 'About Me',
+    subtitle: 'Curiosity, Craft & Exploration',
+    summary:
+      "Hi, I'm Vansh. I love building peaceful, tactile digital spaces that blend engineering with art—turning browsers into places you want to explore.",
+    highlights: [
+      'Passionate about 3D web graphics, painterly aesthetics, and thoughtful interaction design.',
+      'Enjoy learning shaders, procedural environments, and accessible frontend architecture.',
+      'Always tinkering with new ideas in my sketchbook and turning them into real tools.',
+    ],
+  },
+  {
+    id: 'contact',
+    kind: 'contact',
+    numberLabel: '06',
+    title: 'Contact',
+    subtitle: "Let's Connect",
+    summary: 'Whether you want to collaborate, chat about 3D web, or say hello:',
+    contacts: [
+      {
+        label: 'Email',
+        value: PORTFOLIO_OWNER.email,
+        href: `mailto:${PORTFOLIO_OWNER.email}`,
+      },
+      {
+        label: 'GitHub',
+        value: 'github.com/vansh',
+        href: 'https://github.com',
+      },
+      {
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/vansh',
+        href: 'https://linkedin.com',
+      },
+    ],
+  },
+];
+</file>
+
+<file path="src/scene/items/DeskClock.tsx">
+import { Html } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useRef, useState } from 'react';
+import * as THREE from 'three';
+import type { DeskItemConfig } from '../../types/portfolio';
+
+interface DeskClockProps {
+  config: DeskItemConfig;
+}
+
+export function DeskClock({ config }: DeskClockProps) {
+  const hourHandRef = useRef<THREE.Group>(null);
+  const minuteHandRef = useRef<THREE.Group>(null);
+  const secondHandRef = useRef<THREE.Group>(null);
+  const [hovered, setHovered] = useState(false);
+  const [timeLabel, setTimeLabel] = useState(() =>
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  );
+
+  useFrame(() => {
+    const now = new Date();
+    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+    const minutes = now.getMinutes() + seconds / 60;
+    const hours = (now.getHours() % 12) + minutes / 60;
+
+    if (secondHandRef.current) {
+      secondHandRef.current.rotation.z = -(seconds / 60) * Math.PI * 2;
+    }
+    if (minuteHandRef.current) {
+      minuteHandRef.current.rotation.z = -(minutes / 60) * Math.PI * 2;
+    }
+    if (hourHandRef.current) {
+      hourHandRef.current.rotation.z = -(hours / 12) * Math.PI * 2;
+    }
+  });
+
+  return (
+    <group
+      position={config.position}
+      rotation={config.rotation ?? [0, 0, 0]}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setTimeLabel(
+          new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        );
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
+    >
+      {/* Stand */}
+      <mesh position={[0, 0.02, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.24, 0.04, 0.14]} />
+        <meshStandardMaterial color="#3d312a" roughness={0.6} />
+      </mesh>
+
+      {/* Clock Body */}
+      <group position={[0, 0.2, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.16, 0.16, 0.07, 28]} />
+          <meshStandardMaterial color="#c89d54" metalness={0.55} roughness={0.35} />
+        </mesh>
+
+        {/* Clock Face */}
+        <mesh position={[0, 0, 0.036]}>
+          <circleGeometry args={[0.14, 28]} />
+          <meshStandardMaterial color="#faf6ee" roughness={0.8} />
+        </mesh>
+
+        {/* Hour Hand */}
+        <group ref={hourHandRef} position={[0, 0, 0.041]}>
+          <mesh position={[0, 0.035, 0]}>
+            <boxGeometry args={[0.014, 0.07, 0.005]} />
+            <meshStandardMaterial color="#222222" />
+          </mesh>
+        </group>
+
+        {/* Minute Hand */}
+        <group ref={minuteHandRef} position={[0, 0, 0.044]}>
+          <mesh position={[0, 0.05, 0]}>
+            <boxGeometry args={[0.01, 0.1, 0.005]} />
+            <meshStandardMaterial color="#222222" />
+          </mesh>
+        </group>
+
+        {/* Second Hand */}
+        <group ref={secondHandRef} position={[0, 0, 0.047]}>
+          <mesh position={[0, 0.052, 0]}>
+            <boxGeometry args={[0.004, 0.11, 0.004]} />
+            <meshStandardMaterial color="#c0392b" />
+          </mesh>
+        </group>
+      </group>
+
+      {hovered && (
+        <Html position={[0, 0.45, 0]} center distanceFactor={5}>
+          <div className="canvas-tooltip">
+            {config.label} • {timeLabel}
+          </div>
+        </Html>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/items/DeskItemRegistry.tsx">
+import { DESK_ITEMS } from '../../config/portfolio';
+import { usePortfolioStore } from '../../store/usePortfolioStore';
+import type { DeskItemConfig } from '../../types/portfolio';
+import { DeskClock } from './DeskClock';
+import { DeskLamp } from './DeskLamp';
+import { ProjectPapers } from './ProjectPapers';
+
+function CustomDeskItem({ config }: { config: DeskItemConfig }) {
+  const setInspectedItemId = usePortfolioStore((s) => s.setInspectedItemId);
+
+  return (
+    <mesh
+      position={[config.position[0], config.position[1] + 0.12, config.position[2]]}
+      rotation={config.rotation ?? [0, 0, 0]}
+      castShadow
+      onClick={(e) => {
+        e.stopPropagation();
+        if (config.details) setInspectedItemId(config.id);
+      }}
+    >
+      <boxGeometry args={[0.22, 0.22, 0.22]} />
+      <meshStandardMaterial color="#7c9885" roughness={0.6} />
+    </mesh>
+  );
+}
+
+export function DeskItemRegistry() {
+  const enabledItems = DESK_ITEMS.filter((item) => item.enabled);
+
+  return (
+    <group>
+      {enabledItems.map((item) => {
+        switch (item.type) {
+          case 'lamp':
+            return <DeskLamp key={item.id} config={item} />;
+          case 'clock':
+            return <DeskClock key={item.id} config={item} />;
+          case 'papers':
+            return <ProjectPapers key={item.id} config={item} />;
+          default:
+            return <CustomDeskItem key={item.id} config={item} />;
+        }
+      })}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/items/DeskLamp.tsx">
+import { Html } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useRef, useState } from 'react';
+import * as THREE from 'three';
+import { usePortfolioStore } from '../../store/usePortfolioStore';
+import type { DeskItemConfig } from '../../types/portfolio';
+
+interface DeskLampProps {
+  config: DeskItemConfig;
+}
+
+export function DeskLamp({ config }: DeskLampProps) {
+  const lampOn = usePortfolioStore((s) => s.lampOn);
+  const toggleLamp = usePortfolioStore((s) => s.toggleLamp);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+  const [hovered, setHovered] = useState(false);
+  const shadeRef = useRef<THREE.Group>(null);
+
+  useFrame((_, delta) => {
+    if (!shadeRef.current) return;
+    const targetRotX = lampOn ? 0.45 : 0.34;
+    if (animationsPaused) {
+      shadeRef.current.rotation.x = targetRotX;
+    } else {
+      shadeRef.current.rotation.x = THREE.MathUtils.lerp(
+        shadeRef.current.rotation.x,
+        targetRotX,
+        Math.min(1, delta * 10)
+      );
+    }
+  });
+
+  return (
+    <group
+      position={config.position}
+      rotation={config.rotation ?? [0, 0, 0]}
+      scale={config.scale ?? 1}
+      onClick={(e) => {
+        e.stopPropagation();
+        toggleLamp();
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
+    >
+      {/* Brass Lamp Base */}
+      <mesh position={[0, 0.03, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.17, 0.2, 0.06, 24]} />
+        <meshStandardMaterial color="#8c6d3f" metalness={0.65} roughness={0.35} />
+      </mesh>
+
+      {/* Lower Arm */}
+      <mesh position={[0, 0.24, -0.02]} rotation={[0.15, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.02, 0.02, 0.42, 12]} />
+        <meshStandardMaterial color="#a6834e" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* Upper Arm */}
+      <mesh position={[0, 0.48, 0.08]} rotation={[-0.55, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.017, 0.017, 0.34, 12]} />
+        <meshStandardMaterial color="#a6834e" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* Ghibli Forest-Green Shade */}
+      <group ref={shadeRef} position={[0, 0.56, 0.2]} rotation={[0.45, 0, 0]}>
+        <mesh castShadow>
+          <coneGeometry args={[0.17, 0.22, 24, 1, true]} />
+          <meshStandardMaterial
+            color={hovered ? '#3c7a57' : '#2d5a3f'}
+            roughness={0.45}
+            side={2}
+          />
+        </mesh>
+        {/* Warm Bulb */}
+        <mesh position={[0, -0.04, 0]}>
+          <sphereGeometry args={[0.055, 16, 16]} />
+          <meshStandardMaterial
+            color={lampOn ? '#fff2c2' : '#999999'}
+            emissive={lampOn ? '#ffca66' : '#000000'}
+            emissiveIntensity={lampOn ? 2.4 : 0}
+          />
+        </mesh>
+        {lampOn && (
+          <pointLight
+            position={[0, -0.1, 0.05]}
+            color="#ffd180"
+            intensity={2.6}
+            distance={4.5}
+            decay={2}
+            castShadow
+          />
+        )}
+      </group>
+
+      {hovered && (
+        <Html position={[0, 0.85, 0.1]} center distanceFactor={4}>
+          <div className="canvas-tooltip">
+            {config.label}: {lampOn ? 'On (click to turn off)' : 'Off (click to turn on)'}
+          </div>
+        </Html>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/items/ProjectPapers.tsx">
+import { Html } from '@react-three/drei';
+import { useState } from 'react';
+import { usePortfolioStore } from '../../store/usePortfolioStore';
+import type { DeskItemConfig } from '../../types/portfolio';
+
+interface ProjectPapersProps {
+  config: DeskItemConfig;
+}
+
+export function ProjectPapers({ config }: ProjectPapersProps) {
+  const setInspectedItemId = usePortfolioStore((s) => s.setInspectedItemId);
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <group
+      position={[
+        config.position[0],
+        config.position[1] + (hovered ? 0.025 : 0),
+        config.position[2],
+      ]}
+      rotation={config.rotation ?? [0, 0, 0]}
+      onClick={(e) => {
+        e.stopPropagation();
+        setInspectedItemId(config.id);
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
+    >
+      {/* Bottom Sheet */}
+      <mesh position={[0, 0.008, 0]} rotation={[0, 0.08, 0]} receiveShadow castShadow>
+        <boxGeometry args={[0.42, 0.012, 0.56]} />
+        <meshStandardMaterial color="#ede6d6" roughness={0.9} />
+      </mesh>
+      {/* Middle Sheet */}
+      <mesh position={[0.01, 0.02, -0.01]} rotation={[0, -0.05, 0]} receiveShadow castShadow>
+        <boxGeometry args={[0.42, 0.012, 0.56]} />
+        <meshStandardMaterial color="#f5efe2" roughness={0.9} />
+      </mesh>
+      {/* Top Sheet with ink lines */}
+      <group position={[-0.005, 0.032, 0.005]} rotation={[0, 0.03, 0]}>
+        <mesh receiveShadow castShadow>
+          <boxGeometry args={[0.42, 0.012, 0.56]} />
+          <meshStandardMaterial color="#fbf8f1" roughness={0.85} />
+        </mesh>
+        {/* Title bar */}
+        <mesh position={[0, 0.007, -0.18]}>
+          <boxGeometry args={[0.26, 0.002, 0.025]} />
+          <meshStandardMaterial color="#4a5568" />
+        </mesh>
+        {/* Faux handwritten lines */}
+        {[-0.08, -0.02, 0.04, 0.1, 0.16].map((zOffset, idx) => (
+          <mesh key={idx} position={[-0.02, 0.007, zOffset]}>
+            <boxGeometry args={[0.3 - (idx % 2) * 0.06, 0.002, 0.012]} />
+            <meshStandardMaterial color="#718096" />
+          </mesh>
+        ))}
+      </group>
+
+      {hovered && (
+        <Html position={[0, 0.22, 0]} center distanceFactor={5}>
+          <div className="canvas-tooltip">
+            {config.label} (click to read)
+          </div>
+        </Html>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/window/CountrysideLandscape.tsx">
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { usePortfolioStore } from '../../store/usePortfolioStore';
+import type { SeasonType, TimeOfDay, WeatherType } from '../../types/portfolio';
+import { getMeadowTexture } from './painterlyTextures';
+
+interface CountrysideLandscapeProps {
+  timeOfDay: TimeOfDay;
+  weather: WeatherType;
+  season: SeasonType;
+}
+
+function getTerrainHeight(x: number, z: number): number {
+  return (
+    Math.sin(x * 0.28 + 0.6) * 0.32 +
+    Math.cos(z * 0.22 - 0.3) * 0.28 +
+    Math.sin((x + z) * 0.16) * 0.22 +
+    Math.max(0, (-z - 7) * 0.08)
+  );
+}
+
+/**
+ * Stylized layered-foliage tree with organic silhouette and gentle wind sway.
+ */
+function StylizedTree({
+  position,
+  scale = 1,
+  leafColor,
+  shadowLeafColor,
+  trunkColor,
+}: {
+  position: [number, number, number];
+  scale?: number;
+  leafColor: string;
+  shadowLeafColor: string;
+  trunkColor: string;
+}) {
+  const canopyRef = useRef<THREE.Group>(null);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+  const phase = useMemo(() => position[0] * 1.3 + position[2] * 0.7, [position]);
+
+  useFrame((state) => {
+    if (!canopyRef.current || animationsPaused) return;
+    const t = state.clock.elapsedTime;
+    canopyRef.current.rotation.z = Math.sin(t * 1.1 + phase) * 0.035;
+    canopyRef.current.rotation.x = Math.cos(t * 0.8 + phase) * 0.02;
+  });
+
+  return (
+    <group position={position} scale={scale}>
+      {/* Tapered Trunk */}
+      <mesh position={[0, 0.45, 0]} castShadow>
+        <cylinderGeometry args={[0.07, 0.13, 0.95, 7]} />
+        <meshStandardMaterial color={trunkColor} roughness={0.95} />
+      </mesh>
+      {/* Layered Irregular Canopy Clusters */}
+      <group ref={canopyRef} position={[0, 1.05, 0]}>
+        <mesh position={[-0.22, -0.05, 0.1]} castShadow>
+          <dodecahedronGeometry args={[0.42, 1]} />
+          <meshStandardMaterial color={shadowLeafColor} roughness={0.92} />
+        </mesh>
+        <mesh position={[0.26, -0.02, -0.06]} castShadow>
+          <dodecahedronGeometry args={[0.38, 1]} />
+          <meshStandardMaterial color={leafColor} roughness={0.9} />
+        </mesh>
+        <mesh position={[0.02, 0.34, 0.02]} castShadow>
+          <dodecahedronGeometry args={[0.46, 1]} />
+          <meshStandardMaterial color={leafColor} roughness={0.88} />
+        </mesh>
+        <mesh position={[-0.14, 0.56, -0.08]}>
+          <dodecahedronGeometry args={[0.3, 1]} />
+          <meshStandardMaterial color={leafColor} roughness={0.88} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * Distant mountain ridge silhouette with atmospheric perspective.
+ */
+function MountainRidge({
+  z,
+  height,
+  color,
+  seed,
+}: {
+  z: number;
+  height: number;
+  color: string;
+  seed: number;
+}) {
+  const geom = useMemo(() => {
+    const g = new THREE.PlaneGeometry(46, height, 48, 1);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      if (y > 0) {
+        const x = pos.getX(i);
+        const ridge =
+          Math.sin(x * 0.18 + seed) * 0.9 +
+          Math.cos(x * 0.42 - seed * 1.7) * 0.45 +
+          Math.sin(x * 0.85 + seed) * 0.18;
+        pos.setY(i, y + ridge);
+      }
+    }
+    g.computeVertexNormals();
+    return g;
+  }, [height, seed]);
+
+  return (
+    <mesh position={[0, height * 0.35 - 0.6, z]} geometry={geom}>
+      <meshBasicMaterial color={color} />
+    </mesh>
+  );
+}
+
+export function CountrysideLandscape({
+  timeOfDay,
+  weather,
+  season,
+}: CountrysideLandscapeProps) {
+  const { size } = useThree();
+  const isMobile = size.width < 640;
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+
+  const isNight = timeOfDay === 'night';
+  const isEvening = timeOfDay === 'evening';
+  const isSnow = weather === 'snowy' || season === 'winter';
+  const isStormy = weather === 'stormy';
+
+  const meadowTexture = useMemo(() => getMeadowTexture(), []);
+
+  // Undulating foreground/midground terrain
+  const terrainGeom = useMemo(() => {
+    const g = new THREE.PlaneGeometry(28, 16, 48, 32);
+    g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const z = pos.getZ(i) - 9.5;
+      pos.setY(i, getTerrainHeight(x, z));
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+
+  // Instanced Grass Blades
+  const grassCount = isMobile ? 160 : 380;
+  const grassRef = useRef<THREE.InstancedMesh>(null);
+  const grassData = useMemo(() => {
+    const items: Array<{
+      x: number;
+      y: number;
+      z: number;
+      scale: number;
+      rotY: number;
+    }> = [];
+    for (let i = 0; i < grassCount; i++) {
+      const x = (Math.random() - 0.5) * 14;
+      const z = -2.8 - Math.random() * 6.8;
+      const y = getTerrainHeight(x, z) - 0.45;
+      items.push({
+        x,
+        y,
+        z,
+        scale: 0.7 + Math.random() * 0.85,
+        rotY: Math.random() * Math.PI,
+      });
+    }
+    return items;
+  }, [grassCount]);
+
+  // Instanced Wildflowers
+  const flowerCount =
+    season === 'winter' || isSnow ? 0 : isMobile ? 35 : season === 'spring' ? 120 : 75;
+  const flowerRef = useRef<THREE.InstancedMesh>(null);
+  const flowerData = useMemo(() => {
+    const items: Array<{ x: number; y: number; z: number; scale: number }> = [];
+    for (let i = 0; i < flowerCount; i++) {
+      const x = (Math.random() - 0.5) * 12;
+      const z = -2.8 - Math.random() * 6.2;
+      const y = getTerrainHeight(x, z) - 0.34;
+      items.push({ x, y, z, scale: 0.6 + Math.random() * 0.6 });
+    }
+    return items;
+  }, [flowerCount]);
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  useEffect(() => {
+    if (!flowerRef.current || flowerCount === 0) return;
+    flowerData.forEach((f, i) => {
+      dummy.position.set(f.x, f.y, f.z);
+      dummy.rotation.set(0, i * 0.7, 0);
+      dummy.scale.setScalar(f.scale);
+      dummy.updateMatrix();
+      flowerRef.current!.setMatrixAt(i, dummy.matrix);
+      const col = new THREE.Color(
+        i % 3 === 0 ? '#fff9db' : i % 3 === 1 ? '#ffd166' : '#f7b2c4'
+      );
+      flowerRef.current!.setColorAt(i, col);
+    });
+    flowerRef.current.instanceMatrix.needsUpdate = true;
+    if (flowerRef.current.instanceColor) {
+      flowerRef.current.instanceColor.needsUpdate = true;
+    }
+  }, [flowerData, flowerCount, dummy]);
+
+  useFrame((state) => {
+    if (!grassRef.current) return;
+    const t = animationsPaused ? 0 : state.clock.elapsedTime;
+    for (let i = 0; i < grassData.length; i++) {
+      const g = grassData[i];
+      dummy.position.set(g.x, g.y, g.z);
+      dummy.rotation.set(
+        Math.sin(t * 1.6 + g.x * 0.8 + g.z) * 0.14,
+        g.rotY,
+        Math.cos(t * 1.3 + g.x) * 0.08
+      );
+      dummy.scale.set(g.scale, g.scale, g.scale);
+      dummy.updateMatrix();
+      grassRef.current.setMatrixAt(i, dummy.matrix);
+    }
+    grassRef.current.instanceMatrix.needsUpdate = true;
+  });
+
+  const meadowColor = isSnow
+    ? '#e6eff7'
+    : isNight
+    ? '#182e29'
+    : season === 'autumn'
+    ? '#b5843d'
+    : season === 'spring'
+    ? '#78c24c'
+    : '#68b044';
+
+  const grassColor = isSnow
+    ? '#dce8f2'
+    : isNight
+    ? '#1d3830'
+    : season === 'autumn'
+    ? '#c48f3b'
+    : '#7ed152';
+
+  const leafMain = isSnow
+    ? '#c9dae8'
+    : isNight
+    ? '#162b26'
+    : season === 'autumn'
+    ? '#d96b27'
+    : season === 'spring'
+    ? '#5fb356'
+    : '#3c8545';
+
+  const leafShadow = isSnow
+    ? '#9cb3c9'
+    : isNight
+    ? '#0e1c19'
+    : season === 'autumn'
+    ? '#9e4119'
+    : '#275c32';
+
+  const ridgeNear = isSnow
+    ? '#a7bfd4'
+    : isNight
+    ? '#132136'
+    : isEvening
+    ? '#6c5a7a'
+    : isStormy
+    ? '#425263'
+    : '#4e8a6b';
+
+  const ridgeFar = isSnow
+    ? '#c2d3e3'
+    : isNight
+    ? '#0f192b'
+    : isEvening
+    ? '#876d85'
+    : isStormy
+    ? '#546475'
+    : '#76ab9d';
+
+  const birdsRef = useRef<THREE.Group>(null);
+  useFrame((state) => {
+    if (!birdsRef.current || animationsPaused || isNight || isStormy) return;
+    const t = state.clock.elapsedTime;
+    birdsRef.current.position.x = ((t * 0.42) % 16) - 8;
+    birdsRef.current.position.y = 2.85 + Math.sin(t * 1.4) * 0.16;
+  });
+
+  return (
+    <group>
+      {/* Rolling Painterly Meadow Terrain */}
+      <mesh
+        position={[0, -0.48, -9.5]}
+        geometry={terrainGeom}
+        receiveShadow
+      >
+        <meshStandardMaterial
+          map={isSnow ? null : meadowTexture}
+          color={meadowColor}
+          roughness={0.94}
+        />
+      </mesh>
+
+      {/* Instanced Swaying Grass Blades */}
+      <instancedMesh
+        ref={grassRef}
+        args={[undefined, undefined, grassCount]}
+      >
+        <coneGeometry args={[0.045, 0.28, 3]} />
+        <meshStandardMaterial color={grassColor} roughness={0.9} />
+      </instancedMesh>
+
+      {/* Instanced Wildflowers */}
+      {flowerCount > 0 && (
+        <instancedMesh
+          ref={flowerRef}
+          args={[undefined, undefined, flowerCount]}
+        >
+          <dodecahedronGeometry args={[0.04, 0]} />
+          <meshStandardMaterial roughness={0.8} />
+        </instancedMesh>
+      )}
+
+      {/* Countryside Cottage (Midground Focal Detail) */}
+      <group position={[2.45, getTerrainHeight(2.45, -10.8) - 0.35, -10.8]}>
+        {/* Cottage Walls */}
+        <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.85, 0.52, 0.65]} />
+          <meshStandardMaterial
+            color={isNight ? '#403d3c' : '#f4ead5'}
+            roughness={0.9}
+          />
+        </mesh>
+        {/* Pitched Roof */}
+        <mesh
+          position={[0, 0.68, 0]}
+          rotation={[0, Math.PI / 4, 0]}
+          castShadow
+        >
+          <coneGeometry args={[0.68, 0.42, 4]} />
+          <meshStandardMaterial
+            color={isSnow ? '#dce6f0' : '#9c432d'}
+            roughness={0.85}
+          />
+        </mesh>
+        {/* Chimney */}
+        <mesh position={[0.2, 0.78, -0.15]}>
+          <boxGeometry args={[0.12, 0.28, 0.12]} />
+          <meshStandardMaterial color="#6e5c52" roughness={0.9} />
+        </mesh>
+        {/* Warm Cottage Window (glows at night/evening) */}
+        <mesh position={[-0.18, 0.28, 0.33]}>
+          <planeGeometry args={[0.16, 0.16]} />
+          <meshStandardMaterial
+            color={isNight || isEvening ? '#ffd070' : '#567894'}
+            emissive={isNight || isEvening ? '#ffb84d' : '#000000'}
+            emissiveIntensity={isNight || isEvening ? 1.8 : 0}
+          />
+        </mesh>
+      </group>
+
+      {/* Foreground & Midground Stylized Trees */}
+      <StylizedTree
+        position={[-2.35, getTerrainHeight(-2.35, -5.8) - 0.45, -5.8]}
+        scale={1.35}
+        leafColor={leafMain}
+        shadowLeafColor={leafShadow}
+        trunkColor="#5c3e28"
+      />
+      <StylizedTree
+        position={[-3.6, getTerrainHeight(-3.6, -8.5) - 0.45, -8.5]}
+        scale={1.05}
+        leafColor={leafMain}
+        shadowLeafColor={leafShadow}
+        trunkColor="#5c3e28"
+      />
+      <StylizedTree
+        position={[3.45, getTerrainHeight(3.45, -9.2) - 0.45, -9.2]}
+        scale={1.15}
+        leafColor={leafMain}
+        shadowLeafColor={leafShadow}
+        trunkColor="#5c3e28"
+      />
+      <StylizedTree
+        position={[1.35, getTerrainHeight(1.35, -11.5) - 0.45, -11.5]}
+        scale={0.95}
+        leafColor={leafMain}
+        shadowLeafColor={leafShadow}
+        trunkColor="#5c3e28"
+      />
+
+      {/* Layered Distant Mountain Silhouettes */}
+      <MountainRidge z={-17.5} height={3.6} color={ridgeNear} seed={1.2} />
+      <MountainRidge z={-20.5} height={4.6} color={ridgeFar} seed={3.7} />
+
+      {/* Distant Birds */}
+      {!isNight && !isStormy && (
+        <group ref={birdsRef} position={[0, 2.85, -12.5]}>
+          {[0, 0.4, -0.32].map((offset, idx) => (
+            <mesh
+              key={idx}
+              position={[offset, idx * 0.14, -idx * 0.25]}
+              rotation={[0, 0, 0.18]}
+            >
+              <boxGeometry args={[0.16, 0.022, 0.04]} />
+              <meshBasicMaterial color="#2f3b4c" />
+            </mesh>
+          ))}
+        </group>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/window/painterlyTextures.ts">
+import * as THREE from 'three';
+
+function makeCanvas(width: number, height: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  return { canvas, ctx };
+}
+
+let cachedWood: THREE.CanvasTexture | null = null;
+let cachedLinen: THREE.CanvasTexture | null = null;
+let cachedMeadow: THREE.CanvasTexture | null = null;
+
+/**
+ * Generates a warm, hand-painted oak/cedar wood grain texture.
+ */
+export function getWoodTexture(): THREE.CanvasTexture {
+  if (cachedWood) return cachedWood;
+  const { canvas, ctx } = makeCanvas(256, 256);
+  if (ctx) {
+    ctx.fillStyle = '#8b5e3c';
+    ctx.fillRect(0, 0, 256, 256);
+
+    for (let i = 0; i < 90; i++) {
+      const y = (i / 90) * 256;
+      const shade = i % 3 === 0 ? 'rgba(62, 39, 22, 0.18)' : 'rgba(176, 126, 82, 0.14)';
+      ctx.strokeStyle = shade;
+      ctx.lineWidth = 1 + (i % 4);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= 256; x += 32) {
+        const wave = Math.sin(x * 0.03 + i * 0.7) * 4;
+        ctx.lineTo(x, y + wave);
+      }
+      ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedWood = tex;
+  return tex;
+}
+
+/**
+ * Generates a soft woven linen texture for curtains.
+ */
+export function getLinenTexture(): THREE.CanvasTexture {
+  if (cachedLinen) return cachedLinen;
+  const { canvas, ctx } = makeCanvas(128, 128);
+  if (ctx) {
+    ctx.fillStyle = '#faf4e8';
+    ctx.fillRect(0, 0, 128, 128);
+
+    ctx.fillStyle = 'rgba(210, 195, 170, 0.18)';
+    for (let x = 0; x < 128; x += 4) {
+      ctx.fillRect(x, 0, 1, 128);
+    }
+    ctx.fillStyle = 'rgba(225, 212, 190, 0.15)';
+    for (let y = 0; y < 128; y += 4) {
+      ctx.fillRect(0, y, 128, 1);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 5);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedLinen = tex;
+  return tex;
+}
+
+/**
+ * Generates an impressionist gouache meadow brushstroke texture.
+ */
+export function getMeadowTexture(): THREE.CanvasTexture {
+  if (cachedMeadow) return cachedMeadow;
+  const { canvas, ctx } = makeCanvas(256, 256);
+  if (ctx) {
+    ctx.fillStyle = '#68ad44';
+    ctx.fillRect(0, 0, 256, 256);
+
+    const strokes = [
+      'rgba(128, 194, 72, 0.32)',
+      'rgba(74, 138, 52, 0.28)',
+      'rgba(182, 209, 92, 0.22)',
+      'rgba(58, 110, 46, 0.22)',
+    ];
+    for (let i = 0; i < 420; i++) {
+      ctx.fillStyle = strokes[i % strokes.length];
+      const x = ((i * 73) % 256);
+      const y = ((i * 137) % 256);
+      const w = 6 + (i % 12);
+      const h = 3 + (i % 5);
+      ctx.fillRect(x, y, w, h);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 6);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  cachedMeadow = tex;
+  return tex;
+}
+</file>
+
+<file path="src/scene/window/SkyAndClouds.tsx">
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { ENVIRONMENT_PALETTES } from '../../config/environment';
+import { usePortfolioStore } from '../../store/usePortfolioStore';
+import type { TimeOfDay, WeatherType } from '../../types/portfolio';
+
+interface SkyAndCloudsProps {
+  timeOfDay: TimeOfDay;
+  weather: WeatherType;
+}
+
+const NOISE_GLSL = /* glsl */ `
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+    for (int i = 0; i < 5; i++) {
+      v += a * noise(p);
+      p = rot * p * 2.02;
+      a *= 0.5;
+    }
+    return v;
+  }
+`;
+
+export function SkyAndClouds({ timeOfDay, weather }: SkyAndCloudsProps) {
+  const palette = ENVIRONMENT_PALETTES[timeOfDay];
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+  const driftRef = useRef(0);
+  const lightningRef = useRef(0);
+  const nextLightningRef = useRef(4.5);
+
+  const isNight = timeOfDay === 'night';
+  const isEvening = timeOfDay === 'evening';
+  const isStormy = weather === 'stormy';
+  const isOvercast =
+    weather === 'cloudy' || weather === 'rainy' || weather === 'stormy';
+
+  const skyUniforms = useMemo(
+    () => ({
+      uTopColor: { value: new THREE.Color(palette.skyTop) },
+      uBottomColor: { value: new THREE.Color(palette.skyBottom) },
+      uSunColor: { value: new THREE.Color(palette.sunColor) },
+      uSunUv: { value: new THREE.Vector2(0.32, 0.72) },
+      uTime: { value: 0 },
+      uCoverage: { value: 0.48 },
+      uCloudHighlight: { value: new THREE.Color('#fffaf0') },
+      uCloudShadow: { value: new THREE.Color('#9dbbe0') },
+      uLightning: { value: 0 },
+      uIsNight: { value: 0 },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  const starPositions = useMemo(() => {
+    const pts = new Float32Array(130 * 3);
+    for (let i = 0; i < 130; i++) {
+      pts[i * 3] = (Math.random() - 0.5) * 28;
+      pts[i * 3 + 1] = 2.0 + Math.random() * 8.0;
+      pts[i * 3 + 2] = -21.5;
+    }
+    return pts;
+  }, []);
+
+  useFrame((_, delta) => {
+    if (!animationsPaused) {
+      driftRef.current += delta * (isStormy ? 0.045 : 0.015);
+    }
+
+    // Subtle, safe lightning pulse in stormy mode (throttled every ~5-8s)
+    if (isStormy && !animationsPaused) {
+      nextLightningRef.current -= delta;
+      if (nextLightningRef.current <= 0) {
+        lightningRef.current = 0.55;
+        nextLightningRef.current = 4.5 + Math.random() * 4.5;
+      }
+    }
+    lightningRef.current = THREE.MathUtils.lerp(
+      lightningRef.current,
+      0,
+      Math.min(1, delta * 5.5)
+    );
+
+    const topTarget = isStormy
+      ? new THREE.Color('#1e283b')
+      : isOvercast && !isNight
+      ? new THREE.Color('#5f7d9c')
+      : new THREE.Color(palette.skyTop);
+    const botTarget = isStormy
+      ? new THREE.Color('#425066')
+      : isOvercast && !isNight
+      ? new THREE.Color('#c8d5e3')
+      : new THREE.Color(palette.skyBottom);
+
+    const highlightTarget = isNight
+      ? new THREE.Color('#455a80')
+      : isStormy
+      ? new THREE.Color('#77869c')
+      : isEvening
+      ? new THREE.Color('#ffd3a8')
+      : isOvercast
+      ? new THREE.Color('#dce4ed')
+      : new THREE.Color('#fffcf2');
+
+    const shadowTarget = isNight
+      ? new THREE.Color('#1a263d')
+      : isStormy
+      ? new THREE.Color('#3b4659')
+      : isEvening
+      ? new THREE.Color('#9c708e')
+      : isOvercast
+      ? new THREE.Color('#95a5b8')
+      : new THREE.Color('#a4c1e3');
+
+    const targetCoverage = isStormy
+      ? 0.72
+      : isOvercast
+      ? 0.64
+      : weather === 'sunny'
+      ? 0.46
+      : 0.52;
+
+    skyUniforms.uTopColor.value.lerp(topTarget, 0.08);
+    skyUniforms.uBottomColor.value.lerp(botTarget, 0.08);
+    skyUniforms.uSunColor.value.lerp(new THREE.Color(palette.sunColor), 0.08);
+    skyUniforms.uCloudHighlight.value.lerp(highlightTarget, 0.08);
+    skyUniforms.uCloudShadow.value.lerp(shadowTarget, 0.08);
+    skyUniforms.uCoverage.value = THREE.MathUtils.lerp(
+      skyUniforms.uCoverage.value,
+      targetCoverage,
+      0.06
+    );
+    skyUniforms.uTime.value = driftRef.current;
+    skyUniforms.uLightning.value = lightningRef.current;
+    skyUniforms.uIsNight.value = THREE.MathUtils.lerp(
+      skyUniforms.uIsNight.value,
+      isNight ? 1 : 0,
+      0.08
+    );
+  });
+
+  return (
+    <group>
+      {/* Painterly Atmospheric Sky + Cumulus Clouds */}
+      <mesh position={[0, 3.2, -23]}>
+        <planeGeometry args={[48, 26]} />
+        <shaderMaterial
+          uniforms={skyUniforms}
+          vertexShader={/* glsl */ `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `}
+          fragmentShader={/* glsl */ `
+            uniform vec3 uTopColor;
+            uniform vec3 uBottomColor;
+            uniform vec3 uSunColor;
+            uniform vec2 uSunUv;
+            uniform float uTime;
+            uniform float uCoverage;
+            uniform vec3 uCloudHighlight;
+            uniform vec3 uCloudShadow;
+            uniform float uLightning;
+            uniform float uIsNight;
+            varying vec2 vUv;
+
+            ${NOISE_GLSL}
+
+            void main() {
+              // 1. Rich multi-stop sky gradient
+              float h = smoothstep(0.12, 0.95, vUv.y);
+              vec3 sky = mix(uBottomColor, uTopColor, h);
+
+              // 2. Soft sun/moon atmospheric glow
+              float sunDist = distance(vUv * vec2(1.6, 1.0), uSunUv * vec2(1.6, 1.0));
+              float halo = exp(-sunDist * 4.2) * (1.0 - uIsNight * 0.55);
+              sky += uSunColor * halo * 0.42;
+
+              // 3. Towering Ghibli-style cumulus clouds via FBM
+              vec2 cloudUv = vec2(vUv.x * 3.4 - uTime, vUv.y * 2.2);
+              float baseShape = fbm(cloudUv + vec2(1.7, 0.4));
+              float detail = fbm(cloudUv * 2.6 + vec2(uTime * 0.4, 3.1));
+              float billow = baseShape * 0.72 + detail * 0.28;
+
+              // Keep clouds above the horizon and billowing upward
+              float horizonMask = smoothstep(0.24, 0.48, vUv.y) * smoothstep(0.98, 0.68, vUv.y);
+              float cloudMask = smoothstep(1.0 - uCoverage, 1.0 - uCoverage + 0.18, billow * (0.65 + 0.5 * horizonMask));
+              cloudMask *= smoothstep(0.20, 0.36, vUv.y);
+
+              // Directional painterly shading inside the cloud volume
+              float lightSample = fbm(cloudUv + vec2(-0.08, 0.11));
+              float litFactor = smoothstep(0.32, 0.72, (billow - lightSample) * 2.4 + vUv.y * 0.65);
+              vec3 cloudColor = mix(uCloudShadow, uCloudHighlight, litFactor);
+
+              // Warm horizon rim on clouds
+              cloudColor = mix(cloudColor, uBottomColor * 1.05, (1.0 - smoothstep(0.25, 0.55, vUv.y)) * 0.25);
+
+              vec3 finalColor = mix(sky, cloudColor, cloudMask * 0.94);
+
+              // Occasional storm flash
+              finalColor += vec3(0.75, 0.85, 1.0) * uLightning * (0.35 + 0.65 * cloudMask);
+
+              gl_FragColor = vec4(finalColor, 1.0);
+            }
+          `}
+        />
+      </mesh>
+
+      {/* Sun or Moon Disc */}
+      {!isStormy && (
+        <mesh position={[-4.2, 4.9, -21.8]}>
+          <sphereGeometry args={[0.58, 24, 24]} />
+          <meshBasicMaterial color={isNight ? '#eef4ff' : palette.sunColor} />
+        </mesh>
+      )}
+
+      {/* Night Stars */}
+      {isNight && !isOvercast && (
+        <points>
+          <bufferGeometry>
+            <bufferAttribute
+              attach="attributes-position"
+              args={[starPositions, 3]}
+            />
+          </bufferGeometry>
+          <pointsMaterial color="#ffffff" size={0.08} sizeAttenuation />
+        </points>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/CameraRig.tsx">
+import { useFrame, useThree } from '@react-three/fiber';
+import { useRef } from 'react';
+import * as THREE from 'three';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+
+/**
+ * Window is at z = -1.15, y = 1.65.
+ * At scrollProgress = 0, camera sits right inside the room looking directly
+ * through the open window with curtains framing the left & right edges.
+ * At scrollProgress = 1, camera tilts/glides smoothly down to the desk below.
+ */
+const WINDOW_POS = new THREE.Vector3(0, 1.65, 0.95);
+const WINDOW_TARGET = new THREE.Vector3(0, 1.62, -6.0);
+
+const DESK_POS = new THREE.Vector3(0, 1.48, 1.55);
+const DESK_TARGET = new THREE.Vector3(0, 0.05, 0.12);
+
+const DIARY_POS = new THREE.Vector3(0, 1.18, 1.15);
+const DIARY_TARGET = new THREE.Vector3(0, 0.06, 0.25);
+
+export function CameraRig() {
+  const { camera, size } = useThree();
+  const scrollProgress = usePortfolioStore((s) => s.scrollProgress);
+  const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+
+  const desiredPos = useRef(new THREE.Vector3().copy(WINDOW_POS));
+  const desiredTarget = useRef(new THREE.Vector3().copy(WINDOW_TARGET));
+  const currentTarget = useRef(new THREE.Vector3().copy(WINDOW_TARGET));
+
+  useFrame((state, delta) => {
+    const isMobile = size.width < 640;
+    const mobilePullback = isMobile ? 0.65 : 0;
+
+    if (diaryOpen) {
+      desiredPos.current.copy(DIARY_POS);
+      desiredPos.current.z += mobilePullback * 0.5;
+      desiredTarget.current.copy(DIARY_TARGET);
+    } else {
+      desiredPos.current.lerpVectors(WINDOW_POS, DESK_POS, scrollProgress);
+      desiredPos.current.z += mobilePullback * scrollProgress;
+      desiredTarget.current.lerpVectors(
+        WINDOW_TARGET,
+        DESK_TARGET,
+        scrollProgress
+      );
+    }
+
+    if (!animationsPaused && !diaryOpen) {
+      desiredPos.current.x += state.pointer.x * 0.08;
+      desiredPos.current.y += state.pointer.y * 0.05;
+    }
+
+    const damping = animationsPaused ? 1 : Math.min(1, delta * 5.0);
+    camera.position.lerp(desiredPos.current, damping);
+    currentTarget.current.lerp(desiredTarget.current, damping);
+    camera.lookAt(currentTarget.current);
+  });
+
+  return null;
+}
+</file>
+
+<file path="src/scene/DeskScene.tsx">
+import { DiaryBook } from './DiaryBook';
+import { DeskItemRegistry } from './items/DeskItemRegistry';
+
+export function DeskScene() {
+  return (
+    <group position={[0, 0, 0]}>
+      {/* Main Warm Cedar/Oak Desk Top */}
+      <mesh position={[0, -0.06, 0.1]} receiveShadow castShadow>
+        <boxGeometry args={[4.6, 0.12, 2.3]} />
+        <meshStandardMaterial color="#7d5133" roughness={0.78} />
+      </mesh>
+
+      {/* Subtle Felt Desk Mat under the Diary */}
+      <mesh position={[0, 0.004, 0.22]} receiveShadow>
+        <boxGeometry args={[1.65, 0.008, 1.15]} />
+        <meshStandardMaterial color="#344a3d" roughness={0.92} />
+      </mesh>
+
+      {/* Centerpiece Diary */}
+      <DiaryBook />
+
+      {/* Modular Interactive Desk Items */}
+      <DeskItemRegistry />
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/DiaryBook.tsx">
+import { Html, Text } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useRef, useState } from 'react';
+import * as THREE from 'three';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+
+export function DiaryBook() {
+  const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
+  const openDiary = usePortfolioStore((s) => s.openDiary);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+  const coverPivotRef = useRef<THREE.Group>(null);
+  const [hovered, setHovered] = useState(false);
+
+  useFrame((_, delta) => {
+    if (!coverPivotRef.current) return;
+    const targetRotZ = diaryOpen ? Math.PI * 0.85 : 0;
+    if (animationsPaused) {
+      coverPivotRef.current.rotation.z = targetRotZ;
+    } else {
+      coverPivotRef.current.rotation.z = THREE.MathUtils.lerp(
+        coverPivotRef.current.rotation.z,
+        targetRotZ,
+        Math.min(1, delta * 6)
+      );
+    }
+  });
+
+  return (
+    <group
+      position={[0, 0.06, 0.25]}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!diaryOpen) openDiary(0);
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        setHovered(false);
+        document.body.style.cursor = 'auto';
+      }}
+    >
+      {/* Back Cover */}
+      <mesh position={[0, -0.025, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.76, 0.022, 0.98]} />
+        <meshStandardMaterial color="#4f2d27" roughness={0.72} />
+      </mesh>
+
+      {/* Pages Block */}
+      <mesh position={[0.01, 0.012, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.7, 0.058, 0.92]} />
+        <meshStandardMaterial color="#f6eedc" roughness={0.92} />
+      </mesh>
+
+      {/* Leather Spine */}
+      <mesh position={[-0.37, 0.012, 0]} castShadow>
+        <cylinderGeometry args={[0.038, 0.038, 0.98, 16]} />
+        <meshStandardMaterial color="#3d201b" roughness={0.68} />
+      </mesh>
+
+      {/* Bookmark Ribbon */}
+      <mesh position={[0.14, 0.015, 0.49]} rotation={[0.15, 0, 0]}>
+        <boxGeometry args={[0.036, 0.004, 0.16]} />
+        <meshStandardMaterial color="#b3392b" roughness={0.7} />
+      </mesh>
+
+      {/* Front Cover (pivots on left spine) */}
+      <group ref={coverPivotRef} position={[-0.36, 0.048, 0]}>
+        <mesh position={[0.36, 0, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.76, 0.024, 0.98]} />
+          <meshStandardMaterial
+            color={hovered ? '#6e3d35' : '#5c322b'}
+            roughness={0.68}
+          />
+        </mesh>
+
+        {/* Gold Border Frame */}
+        <mesh position={[0.37, 0.013, 0]}>
+          <boxGeometry args={[0.62, 0.002, 0.84]} />
+          <meshStandardMaterial
+            color="#cfa848"
+            metalness={0.6}
+            roughness={0.4}
+            wireframe
+          />
+        </mesh>
+
+        {/* Gold Embossed Cover Title */}
+        <Text
+          position={[0.38, 0.015, -0.14]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          fontSize={0.075}
+          color="#e8c872"
+          anchorX="center"
+          anchorY="middle"
+          letterSpacing={0.12}
+        >
+          VANSH
+        </Text>
+        <Text
+          position={[0.38, 0.015, -0.02]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          fontSize={0.028}
+          maxWidth={0.55}
+          textAlign="center"
+          color="#dec078"
+          anchorX="center"
+          anchorY="middle"
+          letterSpacing={0.06}
+        >
+          MY JOURNEY, IDEAS & CREATIONS
+        </Text>
+      </group>
+
+      {hovered && !diaryOpen && (
+        <Html position={[0, 0.25, 0]} center distanceFactor={4}>
+          <div className="canvas-tooltip">
+            Vansh&apos;s Diary — Click to open
+          </div>
+        </Html>
+      )}
+    </group>
+  );
+}
+</file>
+
+<file path="src/scene/SceneRoot.tsx">
+import { Canvas } from '@react-three/fiber';
+import { Component, type ReactNode } from 'react';
+import { ENVIRONMENT_PALETTES } from '../config/environment';
+import {
+  getEffectiveSeason,
+  getEffectiveTime,
+  getEffectiveWeather,
+  usePortfolioStore,
+} from '../store/usePortfolioStore';
+import { CameraRig } from './CameraRig';
+import { DeskScene } from './DeskScene';
+import { WindowView } from './WindowView';
+
+class WebGLErrorBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback;
+    return this.props.children;
+  }
+}
+
+export function SceneRoot() {
+  const timeOverride = usePortfolioStore((s) => s.timeOverride);
+  const weatherOverride = usePortfolioStore((s) => s.weatherOverride);
+  const seasonOverride = usePortfolioStore((s) => s.seasonOverride);
+
+  const timeOfDay = getEffectiveTime(timeOverride);
+  const season = getEffectiveSeason(seasonOverride);
+  const weather = getEffectiveWeather(weatherOverride, season);
+  const palette = ENVIRONMENT_PALETTES[timeOfDay];
+
+  const isStormy = weather === 'stormy';
+  const sunMultiplier = isStormy ? 0.45 : weather === 'cloudy' ? 0.7 : 1;
+
+  return (
+    <div className="canvas-container" aria-hidden="true">
+      <WebGLErrorBoundary
+        fallback={
+          <div className="webgl-fallback">
+            <p>3D WebGL view is unavailable on this device. Use the top bar to open Vansh&apos;s Diary.</p>
+          </div>
+        }
+      >
+        <Canvas
+          shadows
+          dpr={[1, 1.75]}
+          camera={{ position: [0, 1.65, 0.95], fov: 50, near: 0.1, far: 60 }}
+        >
+          <color attach="background" args={[palette.fogColor]} />
+          <fog attach="fog" args={[palette.fogColor, 10, 30]} />
+
+          <ambientLight
+            color={palette.ambientColor}
+            intensity={palette.ambientIntensity}
+          />
+          <directionalLight
+            position={[-3.5, 5.5, -4.5]}
+            color={palette.sunColor}
+            intensity={palette.sunIntensity * sunMultiplier}
+            castShadow
+            shadow-mapSize-width={1024}
+            shadow-mapSize-height={1024}
+            shadow-camera-near={0.5}
+            shadow-camera-far={20}
+            shadow-camera-left={-4}
+            shadow-camera-right={4}
+            shadow-camera-top={4}
+            shadow-camera-bottom={-4}
+          />
+          <hemisphereLight
+            args={[
+              palette.windowGlow,
+              '#3d2c20',
+              palette.isDarkTheme ? 0.32 : 0.5,
+            ]}
+          />
+
+          <CameraRig />
+          <WindowView timeOfDay={timeOfDay} weather={weather} season={season} />
+          <DeskScene />
+        </Canvas>
+      </WebGLErrorBoundary>
+    </div>
+  );
+}
+</file>
+
+<file path="src/scene/WeatherParticles.tsx">
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+import type { SeasonType, WeatherType } from '../types/portfolio';
+
+interface WeatherParticlesProps {
+  weather: WeatherType;
+  season: SeasonType;
+}
+
+const PARTICLE_COUNT = 260;
+
+export function WeatherParticles({ weather, season }: WeatherParticlesProps) {
+  const pointsRef = useRef<THREE.Points>(null);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+
+  const showAutumnLeaves =
+    season === 'autumn' && (weather === 'sunny' || weather === 'cloudy');
+  const activeMode =
+    weather === 'snowy'
+      ? 'snow'
+      : weather === 'rainy' || weather === 'stormy'
+      ? 'rain'
+      : showAutumnLeaves
+      ? 'leaves'
+      : 'none';
+
+  const { positions, speeds } = useMemo(() => {
+    const pos = new Float32Array(PARTICLE_COUNT * 3);
+    const spd = new Float32Array(PARTICLE_COUNT);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 14;
+      pos[i * 3 + 1] = Math.random() * 8 - 1;
+      pos[i * 3 + 2] = -2.2 - Math.random() * 9;
+      spd[i] = 0.6 + Math.random() * 1.1;
+    }
+    return { positions: pos, speeds: spd };
+  }, []);
+
+  useFrame((state, delta) => {
+    if (!pointsRef.current || activeMode === 'none' || animationsPaused) return;
+    const attr = pointsRef.current.geometry.getAttribute(
+      'position'
+    ) as THREE.BufferAttribute;
+    const arr = attr.array as Float32Array;
+    const fallRate =
+      activeMode === 'rain' ? 7.2 : activeMode === 'leaves' ? 0.9 : 1.15;
+    const windDrift =
+      activeMode === 'rain' ? 0.6 : activeMode === 'leaves' ? 0.85 : 0.35;
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const idx = i * 3;
+      arr[idx + 1] -= speeds[i] * fallRate * delta;
+      arr[idx] +=
+        Math.sin(state.clock.elapsedTime * 0.9 + i) * windDrift * delta;
+
+      if (arr[idx + 1] < -1.2) {
+        arr[idx + 1] = 6.8;
+        arr[idx] = (Math.random() - 0.5) * 14;
+      }
+    }
+    attr.needsUpdate = true;
+  });
+
+  if (activeMode === 'none') return null;
+
+  const color =
+    activeMode === 'snow'
+      ? '#ffffff'
+      : activeMode === 'leaves'
+      ? '#d97736'
+      : '#9ec5ff';
+
+  const size =
+    activeMode === 'snow' ? 0.085 : activeMode === 'leaves' ? 0.095 : 0.045;
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          args={[positions, 3]}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        color={color}
+        size={size}
+        transparent
+        opacity={activeMode === 'rain' ? 0.65 : 0.88}
+        sizeAttenuation
+      />
+    </points>
+  );
+}
+</file>
+
+<file path="src/scene/WindowView.tsx">
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { ENVIRONMENT_PALETTES } from '../config/environment';
+import { usePortfolioStore } from '../store/usePortfolioStore';
+import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
+import { WeatherParticles } from './WeatherParticles';
+import { CountrysideLandscape } from './window/CountrysideLandscape';
+import { getLinenTexture, getWoodTexture } from './window/painterlyTextures';
+import { SkyAndClouds } from './window/SkyAndClouds';
+
+interface CurtainProps {
+  position: [number, number, number];
+  side: 'left' | 'right';
+  color: string;
+  linenTexture: THREE.CanvasTexture;
+}
+
+function Curtain({ position, side, color, linenTexture }: CurtainProps) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const animationsPaused = usePortfolioStore((s) => s.animationsPaused);
+
+  const basePositions = useMemo(() => {
+    const geom = new THREE.PlaneGeometry(0.95, 2.35, 22, 30);
+    return Float32Array.from(geom.attributes.position.array);
+  }, []);
+
+  useFrame((state) => {
+    if (!meshRef.current || animationsPaused) return;
+    const pos = meshRef.current.geometry.attributes
+      .position as THREE.BufferAttribute;
+    const arr = pos.array as Float32Array;
+    const t = state.clock.elapsedTime;
+    const dir = side === 'left' ? 1 : -1;
+
+    // Multi-frequency organic wind gusts instead of mechanical oscillation
+    const gust =
+      Math.sin(t * 0.65) * 0.55 +
+      Math.sin(t * 1.45 + 1.2) * 0.3 +
+      Math.cos(t * 2.3) * 0.15;
+
+    for (let i = 0; i < pos.count; i++) {
+      const bx = basePositions[i * 3];
+      const by = basePositions[i * 3 + 1];
+      const heightFactor = Math.pow(Math.max(0, (1.175 - by) / 2.35), 1.25);
+
+      // Vertical fabric pleats + traveling wind ripples
+      const pleat = Math.sin(bx * 18.0) * 0.025;
+      const ripple =
+        Math.sin(t * 1.9 + by * 2.7 + bx * 3.4) * 0.07 * heightFactor +
+        Math.cos(t * 1.15 - by * 1.8) * 0.04 * heightFactor;
+      const drift = (0.055 + gust * 0.055) * heightFactor * dir;
+
+      arr[i * 3] = bx + drift * 0.42;
+      arr[i * 3 + 2] = pleat + ripple + Math.abs(drift) * 0.52;
+    }
+    pos.needsUpdate = true;
+    meshRef.current.geometry.computeVertexNormals();
+  });
+
+  return (
+    <mesh ref={meshRef} position={position} castShadow>
+      <planeGeometry args={[0.95, 2.35, 22, 30]} />
+      <meshStandardMaterial
+        map={linenTexture}
+        color={color}
+        roughness={0.9}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+  );
+}
+
+function CasementShutter({
+  side,
+  frameColor,
+  woodTexture,
+}: {
+  side: 'left' | 'right';
+  frameColor: string;
+  woodTexture: THREE.CanvasTexture;
+}) {
+  const isLeft = side === 'left';
+  const hingeX = isLeft ? -1.56 : 1.56;
+  const openAngle = isLeft ? 1.18 : -1.18;
+  const panelOffset = isLeft ? 0.42 : -0.42;
+
+  return (
+    <group position={[hingeX, 0.02, 0.04]} rotation={[0, openAngle, 0]}>
+      <group position={[panelOffset, 0, 0]}>
+        <mesh position={[0, 0.92, 0]} castShadow>
+          <boxGeometry args={[0.84, 0.06, 0.05]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[0, -0.92, 0]} castShadow>
+          <boxGeometry args={[0.84, 0.06, 0.05]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[-0.39, 0, 0]} castShadow>
+          <boxGeometry args={[0.06, 1.9, 0.05]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[0.39, 0, 0]} castShadow>
+          <boxGeometry args={[0.06, 1.9, 0.05]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]}>
+          <boxGeometry args={[0.76, 0.03, 0.035]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[0, -0.3, 0]}>
+          <boxGeometry args={[0.76, 0.03, 0.035]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[0.03, 1.82, 0.035]} />
+          <meshStandardMaterial map={woodTexture} color={frameColor} roughness={0.72} />
+        </mesh>
+        {/* Subtle brass casement latch */}
+        <mesh position={[isLeft ? 0.36 : -0.36, 0, 0.03]}>
+          <boxGeometry args={[0.025, 0.08, 0.025]} />
+          <meshStandardMaterial color="#b58d3d" metalness={0.7} roughness={0.35} />
+        </mesh>
+        {/* Subtle glass reflection */}
+        <mesh position={[0, 0, 0]}>
+          <planeGeometry args={[0.76, 1.8]} />
+          <meshStandardMaterial
+            color="#d8f0ff"
+            transparent
+            opacity={0.16}
+            roughness={0.08}
+            metalness={0.22}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+interface WindowViewProps {
+  timeOfDay: TimeOfDay;
+  weather: WeatherType;
+  season: SeasonType;
+}
+
+export function WindowView({ timeOfDay, weather, season }: WindowViewProps) {
+  const palette = ENVIRONMENT_PALETTES[timeOfDay];
+  const woodTexture = useMemo(() => getWoodTexture(), []);
+  const linenTexture = useMemo(() => getLinenTexture(), []);
+
+  const isNight = timeOfDay === 'night';
+  const showSunbeam =
+    !isNight && (weather === 'sunny' || weather === 'cloudy');
+
+  return (
+    <group>
+      {/* Window Frame positioned right in front of the viewer at z = -1.15 */}
+      <group position={[0, 1.65, -1.15]}>
+        {/* Warm wooden windowsill */}
+        <mesh position={[0, -0.98, 0.11]} receiveShadow castShadow>
+          <boxGeometry args={[3.48, 0.08, 0.36]} />
+          <meshStandardMaterial map={woodTexture} color="#8f623e" roughness={0.68} />
+        </mesh>
+
+        {/* Small potted plant on the windowsill */}
+        <group position={[1.15, -0.84, 0.12]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.08, 0.06, 0.14, 14]} />
+            <meshStandardMaterial color="#b35c3e" roughness={0.82} />
+          </mesh>
+          <mesh position={[0, 0.12, 0]} castShadow>
+            <dodecahedronGeometry args={[0.13, 1]} />
+            <meshStandardMaterial
+              color={season === 'autumn' ? '#c97832' : '#3c7d44'}
+              roughness={0.9}
+            />
+          </mesh>
+          {(season === 'spring' || season === 'summer') && (
+            <mesh position={[0.04, 0.21, 0.05]}>
+              <dodecahedronGeometry args={[0.03, 0]} />
+              <meshStandardMaterial color="#f7b2c4" roughness={0.7} />
+            </mesh>
+          )}
+        </group>
+
+        {/* Top & Side Wooden Frame */}
+        <mesh position={[0, 1.02, 0]} castShadow>
+          <boxGeometry args={[3.42, 0.095, 0.24]} />
+          <meshStandardMaterial map={woodTexture} color="#6b472b" roughness={0.74} />
+        </mesh>
+        <mesh position={[-1.62, 0.02, 0]} castShadow>
+          <boxGeometry args={[0.12, 2.08, 0.24]} />
+          <meshStandardMaterial map={woodTexture} color="#6b472b" roughness={0.74} />
+        </mesh>
+        <mesh position={[1.62, 0.02, 0]} castShadow>
+          <boxGeometry args={[0.12, 2.08, 0.24]} />
+          <meshStandardMaterial map={woodTexture} color="#6b472b" roughness={0.74} />
+        </mesh>
+
+        {/* Open Casement Shutters */}
+        <CasementShutter
+          side="left"
+          frameColor="#e8decb"
+          woodTexture={woodTexture}
+        />
+        <CasementShutter
+          side="right"
+          frameColor="#e8decb"
+          woodTexture={woodTexture}
+        />
+
+        {/* Interior Wall Trim */}
+        <mesh position={[-2.9, 0.1, -0.02]}>
+          <boxGeometry args={[2.5, 4.4, 0.18]} />
+          <meshStandardMaterial
+            color={palette.isDarkTheme ? '#1e2433' : '#e8decb'}
+            roughness={0.92}
+          />
+        </mesh>
+        <mesh position={[2.9, 0.1, -0.02]}>
+          <boxGeometry args={[2.5, 4.4, 0.18]} />
+          <meshStandardMaterial
+            color={palette.isDarkTheme ? '#1e2433' : '#e8decb'}
+            roughness={0.92}
+          />
+        </mesh>
+        <mesh position={[0, 1.85, -0.02]}>
+          <boxGeometry args={[3.5, 1.6, 0.18]} />
+          <meshStandardMaterial
+            color={palette.isDarkTheme ? '#1e2433' : '#e8decb'}
+            roughness={0.92}
+          />
+        </mesh>
+
+        {/* Curtain Rod */}
+        <mesh position={[0, 1.15, 0.18]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.022, 0.022, 3.65, 12]} />
+          <meshStandardMaterial color="#4a3629" metalness={0.45} roughness={0.45} />
+        </mesh>
+
+        {/* Warm Diagonal Sunbeam Entering the Room */}
+        {showSunbeam && (
+          <mesh
+            position={[0.25, -0.35, 0.55]}
+            rotation={[-0.42, 0.18, -0.15]}
+          >
+            <planeGeometry args={[2.2, 2.4]} />
+            <meshBasicMaterial
+              color={palette.sunColor}
+              transparent
+              opacity={weather === 'cloudy' ? 0.04 : 0.085}
+              depthWrite={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+        )}
+      </group>
+
+      {/* Organic Wind-Driven Linen Curtains */}
+      <Curtain
+        position={[-1.42, 1.72, -0.96]}
+        side="left"
+        color={palette.isDarkTheme ? '#4a556e' : '#faf3e6'}
+        linenTexture={linenTexture}
+      />
+      <Curtain
+        position={[1.42, 1.72, -0.96]}
+        side="right"
+        color={palette.isDarkTheme ? '#4a556e' : '#faf3e6'}
+        linenTexture={linenTexture}
+      />
+
+      {/* Exterior Vista */}
+      <SkyAndClouds timeOfDay={timeOfDay} weather={weather} />
+      <CountrysideLandscape
+        timeOfDay={timeOfDay}
+        weather={weather}
+        season={season}
+      />
+      <WeatherParticles weather={weather} season={season} />
+    </group>
+  );
+}
+</file>
+
+<file path="src/store/usePortfolioStore.ts">
+import { create } from 'zustand';
+import {
+  resolveAutoSeason,
+  resolveAutoTimeOfDay,
+  resolveAutoWeather,
+} from '../config/environment';
+import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
+
+interface PortfolioState {
+  timeOverride: 'auto' | TimeOfDay;
+  weatherOverride: 'auto' | WeatherType;
+  seasonOverride: 'auto' | SeasonType;
+  lampOn: boolean;
+  diaryOpen: boolean;
+  activePageIndex: number;
+  inspectedItemId: string | null;
+  scrollProgress: number;
+  animationsPaused: boolean;
+
+  setTimeOverride: (mode: 'auto' | TimeOfDay) => void;
+  setWeatherOverride: (mode: 'auto' | WeatherType) => void;
+  setSeasonOverride: (mode: 'auto' | SeasonType) => void;
+  toggleLamp: () => void;
+  openDiary: (pageIndex?: number) => void;
+  closeDiary: () => void;
+  setActivePageIndex: (index: number) => void;
+  setInspectedItemId: (id: string | null) => void;
+  setScrollProgress: (progress: number) => void;
+  toggleAnimationsPaused: () => void;
+}
+
+const initialTime = resolveAutoTimeOfDay();
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+export const usePortfolioStore = create<PortfolioState>((set) => ({
+  timeOverride: 'auto',
+  weatherOverride: 'auto',
+  seasonOverride: 'auto',
+  lampOn: initialTime === 'night' || initialTime === 'evening',
+  diaryOpen: false,
+  activePageIndex: 0,
+  inspectedItemId: null,
+  scrollProgress: 0,
+  animationsPaused: prefersReducedMotion,
+
+  setTimeOverride: (timeOverride) =>
+    set((state) => {
+      const effectiveTime =
+        timeOverride === 'auto' ? resolveAutoTimeOfDay() : timeOverride;
+      return {
+        timeOverride,
+        lampOn:
+          effectiveTime === 'night' || effectiveTime === 'evening'
+            ? true
+            : state.lampOn,
+      };
+    }),
+
+  setWeatherOverride: (weatherOverride) => set({ weatherOverride }),
+
+  setSeasonOverride: (seasonOverride) => set({ seasonOverride }),
+
+  toggleLamp: () => set((state) => ({ lampOn: !state.lampOn })),
+
+  openDiary: (pageIndex = 0) =>
+    set({
+      diaryOpen: true,
+      activePageIndex: pageIndex,
+      inspectedItemId: null,
+    }),
+
+  closeDiary: () => set({ diaryOpen: false }),
+
+  setActivePageIndex: (activePageIndex) => set({ activePageIndex }),
+
+  setInspectedItemId: (inspectedItemId) => set({ inspectedItemId }),
+
+  setScrollProgress: (scrollProgress) =>
+    set({ scrollProgress: Math.max(0, Math.min(1, scrollProgress)) }),
+
+  toggleAnimationsPaused: () =>
+    set((state) => ({ animationsPaused: !state.animationsPaused })),
+}));
+
+export function getEffectiveTime(
+  timeOverride: 'auto' | TimeOfDay
+): TimeOfDay {
+  return timeOverride === 'auto' ? resolveAutoTimeOfDay() : timeOverride;
+}
+
+export function getEffectiveSeason(
+  seasonOverride: 'auto' | SeasonType
+): SeasonType {
+  return seasonOverride === 'auto' ? resolveAutoSeason() : seasonOverride;
+}
+
+export function getEffectiveWeather(
+  weatherOverride: 'auto' | WeatherType,
+  season: SeasonType
+): WeatherType {
+  return weatherOverride === 'auto'
+    ? resolveAutoWeather(season)
+    : weatherOverride;
+}
+</file>
+
+<file path="src/types/portfolio.ts">
+export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
+
+export type WeatherType = 'sunny' | 'cloudy' | 'rainy' | 'stormy' | 'snowy';
+
+export type SeasonType = 'spring' | 'summer' | 'autumn' | 'winter';
+
+export type DiarySectionKind =
+  | 'toc'
+  | 'projects'
+  | 'experience'
+  | 'achievements'
+  | 'skills'
+  | 'about'
+  | 'contact';
+
+export interface DiaryProjectItem {
+  title: string;
+  description: string;
+  role: string;
+  technologies: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+}
+
+export interface DiaryListEntry {
+  title: string;
+  organization?: string;
+  period?: string;
+  description: string;
+}
+
+export interface DiaryPage {
+  id: string;
+  kind: DiarySectionKind;
+  numberLabel?: string;
+  title: string;
+  subtitle?: string;
+  summary: string;
+  projects?: DiaryProjectItem[];
+  entries?: DiaryListEntry[];
+  skillGroups?: Array<{ category: string; items: string[] }>;
+  highlights?: string[];
+  contacts?: Array<{ label: string; value: string; href: string }>;
+}
+
+export type DeskItemType = 'lamp' | 'clock' | 'papers' | 'custom';
+
+export interface DeskItemConfig {
+  id: string;
+  type: DeskItemType;
+  label: string;
+  description: string;
+  position: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  enabled: boolean;
+  interactive?: boolean;
+  modelPath?: string;
+  details?: {
+    title: string;
+    items: string[];
+    note?: string;
+  };
+}
+
+export interface EnvironmentPalette {
+  skyTop: string;
+  skyBottom: string;
+  fogColor: string;
+  sunColor: string;
+  sunIntensity: number;
+  ambientColor: string;
+  ambientIntensity: number;
+  windowGlow: string;
+  isDarkTheme: boolean;
+}
+</file>
+
+<file path="src/App.css">
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+</file>
+
+<file path="src/App.tsx">
+import { ChevronDown } from 'lucide-react';
+import { useEffect } from 'react';
+import { DiaryReaderOverlay } from './components/DiaryReaderOverlay';
+import { HudControls } from './components/HudControls';
+import { ItemInspectorModal } from './components/ItemInspectorModal';
+import { ENVIRONMENT_PALETTES } from './config/environment';
+import { PORTFOLIO_OWNER } from './config/portfolio';
+import { SceneRoot } from './scene/SceneRoot';
+import {
+  getEffectiveTime,
+  usePortfolioStore,
+} from './store/usePortfolioStore';
+
+export function App() {
+  const timeOverride = usePortfolioStore((s) => s.timeOverride);
+  const scrollProgress = usePortfolioStore((s) => s.scrollProgress);
+  const setScrollProgress = usePortfolioStore((s) => s.setScrollProgress);
+
+  const effectiveTime = getEffectiveTime(timeOverride);
+  const palette = ENVIRONMENT_PALETTES[effectiveTime];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = palette.isDarkTheme
+      ? 'dark'
+      : 'light';
+  }, [palette.isDarkTheme]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(window.scrollY / maxScroll);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [setScrollProgress]);
+
+  const introOpacity = Math.max(0, 1 - scrollProgress * 2.8);
+
+  return (
+    <div className="app-shell">
+      <SceneRoot />
+      <HudControls />
+
+      <main id="main-content" className="scroll-stages" tabIndex={-1}>
+        <section className="stage stage-window" aria-label="Open Window View">
+          <div
+            className="window-intro"
+            style={{ opacity: introOpacity }}
+            aria-hidden={introOpacity <= 0.05}
+          >
+            <h1 className="intro-heading">{PORTFOLIO_OWNER.greeting}</h1>
+            <p className="intro-tagline">{PORTFOLIO_OWNER.tagline}</p>
+            <div className="scroll-cue">
+              <span>Scroll to explore</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </div>
+          </div>
+        </section>
+
+        <section className="stage" aria-label="Interactive Desk" />
+      </main>
+
+      <DiaryReaderOverlay />
+      <ItemInspectorModal />
+    </div>
+  );
+}
+
+export default App;
+</file>
+
+<file path="src/index.css">
+:root {
+  /* Studio Ghibli warm parchment & forest palette */
+  --bg-glass: rgba(250, 243, 227, 0.84);
+  --bg-paper: #faf3e3;
+  --text-primary: #2c241b;
+  --text-muted: #5e5041;
+  --border-subtle: rgba(92, 61, 40, 0.22);
+  --accent: #2d5a3f;
+  --accent-text: #faf3e3;
+  --focus-ring: #2563eb;
+}
+
+:root[data-theme='dark'] {
+  --bg-glass: rgba(20, 28, 46, 0.84);
+  --bg-paper: #192236;
+  --text-primary: #f3ede0;
+  --text-muted: #b0b9cc;
+  --border-subtle: rgba(250, 243, 227, 0.18);
+  --accent: #e09f4c;
+  --accent-text: #141c2e;
+  --focus-ring: #7dd3fc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  color: var(--text-primary);
+  background: #0f1a33;
+}
+
+button,
+input,
+select {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+}
+
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bg-paper);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+}
+
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.canvas-tooltip {
+  background: var(--bg-glass);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.hud-header {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.hud-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.scroll-stages {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.stage {
+  min-height: 100svh;
+}
+
+.stage-window {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 24px 36px;
+}
+
+.window-intro {
+  text-align: center;
+  color: #fffdf7;
+  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.55);
+  transition: opacity 0.15s linear;
+}
+
+.intro-heading {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.intro-tagline {
+  margin: 0 0 14px;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  opacity: 0.94;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.webgl-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: #faf3e3;
+}
+
+.diary-section-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.diary-card-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(128, 100, 68, 0.05);
+}
+
+.diary-item-heading {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.diary-item-meta {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.diary-item-desc {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.diary-links-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* Native Dialogs (Diary & Item Inspector) */
+.diary-dialog,
+.item-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(680px, calc(100vw - 24px));
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.diary-dialog::backdrop,
+.item-dialog::backdrop {
+  background: rgba(12, 16, 28, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.diary-paper,
+.item-paper {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.diary-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.diary-toc-btn,
+.diary-close-btn,
+.diary-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diary-close-btn {
+  justify-content: center;
+  padding: 6px;
+}
+
+.diary-toc-btn:disabled,
+.diary-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.diary-page-indicator {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.diary-body {
+  padding: 20px 0;
+}
+
+.diary-year {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.diary-title,
+.item-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.diary-subtitle {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.diary-summary,
+.item-desc {
+  margin: 0 0 16px;
+  line-height: 1.65;
+}
+
+.diary-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.diary-toc-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.diary-toc-link:hover {
+  border-color: var(--accent);
+}
+
+.toc-index {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.toc-kind {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.diary-highlights {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.diary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.diary-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.diary-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.diary-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.item-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .hud-header {
+    justify-content: center;
+  }
+  .hud-bar {
+    justify-content: center;
+  }
+}
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path=".oxlintrc.json">
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive 3D Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "3d-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/three": "^0.187.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "repomix": "^1.17.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
+</file>
+
+<file path="README.md">
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
