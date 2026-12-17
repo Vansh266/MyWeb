@@ -19,7 +19,7 @@ export function getWoodTexture(): THREE.CanvasTexture {
   if (cachedWood) return cachedWood;
   const { canvas, ctx } = makeCanvas(256, 256);
   if (ctx) {
-    ctx.fillStyle = '#d69b63';
+    ctx.fillStyle = '#e6b684';
     ctx.fillRect(0, 0, 256, 256);
 
     for (let i = 0; i < 90; i++) {

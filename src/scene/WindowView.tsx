@@ -1,6 +1,7 @@
+import { Ivy } from './window/Ivy';
 import { RoundedBox, useTexture } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { ENVIRONMENT_PALETTES } from '../config/environment';
+import { windStrength } from '../config/environment';
 import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
 import { WeatherParticles } from './WeatherParticles';
 import { CountrysideLandscape } from './window/CountrysideLandscape';
@@ -9,7 +10,7 @@ import { getWoodTexture } from './window/painterlyTextures';
 
 type Triplet = [number, number, number];
 
-function Rail({ at, size, tint = '#fff1d6' }: { at: Triplet; size: Triplet; tint?: string }) {
+function Rail({ at, size, tint = '#fff7e4' }: { at: Triplet; size: Triplet; tint?: string }) {
   const [x, y, z] = size;
   const vertical = y > x;
   return (
@@ -23,7 +24,7 @@ function Rail({ at, size, tint = '#fff1d6' }: { at: Triplet; size: Triplet; tint
 function Casement({ side, width }: { side: number; width: number }) {
   // Angle each leaf outward, keeping the projected opening clear on narrow screens.
   const length = Math.hypot(.135 * width, .42);
-  const inset = Math.min(.047, width * .052);
+  const inset = Math.min(.038, width * .046);
   return (
     <group position={[side * width, 0, -.01]} rotation-y={-side * Math.atan2(.42, .135 * width)}>
       <group position={[-side * length / 2, 0, 0]}>
@@ -37,7 +38,7 @@ function Casement({ side, width }: { side: number; width: number }) {
         {width > .85 && <Rail at={[0, 0, 0]} size={[.018, 1.65, .024]} />}
         <mesh>
           <planeGeometry args={[length - inset, 1.69]} />
-          <meshBasicMaterial color="#427788" transparent opacity={.22} depthWrite={false} />
+          <meshBasicMaterial color="#427788" transparent opacity={.13} depthWrite={false} />
         </mesh>
         <mesh position={[-side * (length - inset) / 2, -.04, .036]} rotation-z={side * .22}>
           <capsuleGeometry args={[.013, .09, 5, 10]} />
@@ -60,12 +61,14 @@ export function WindowView({ timeOfDay, weather, season }: WindowViewProps) {
   const plant = useTexture('/window/geranium.png');
   const { width: imageWidth, height: imageHeight } = plant.image as HTMLImageElement;
   const potHeight = Math.min(.34, width * .28);
-  const wind = weather === 'stormy' ? 2 : weather === 'rainy' ? 1.45 : .8;
-  const wall = ENVIRONMENT_PALETTES[timeOfDay].isDarkTheme ? '#544351' : '#debf93';
+  const wind = windStrength(weather);
+  const wall = '#e7cfad';
 
   return (
     <group>
       <group position={[0, 1.65, -1.15]}>
+        <Rail at={[0, 1.078, .26]} size={[width * 2.38, .027, .027]} />
+        <Ivy width={width} wind={wind} season={season} />
         {[-1, 1].map(side => (
           <group key={side}>
             <mesh position={[side * (width + 4.06), 0, -.04]} receiveShadow>
@@ -87,8 +90,7 @@ export function WindowView({ timeOfDay, weather, season }: WindowViewProps) {
         <Rail at={[0, -.98, .21]} size={[2 * width + .28, .032, .099]} tint="#c88154" />
         <mesh position={[width * .64, -.898 + potHeight / 2, .163]} castShadow>
           <planeGeometry args={[potHeight * imageWidth / imageHeight, potHeight]} />
-          <meshBasicMaterial map={plant} alphaTest={.4} toneMapped={false}
-            color={{ night: '#6777a0', evening: '#ffb597', morning: '#ffedce', afternoon: '#ffffff' }[timeOfDay]} />
+          <meshStandardMaterial map={plant} alphaTest={.43} roughness={1} />
         </mesh>
       </group>
       <CountrysideLandscape timeOfDay={timeOfDay} weather={weather} season={season} />

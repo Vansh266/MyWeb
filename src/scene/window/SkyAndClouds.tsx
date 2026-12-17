@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import type { Group } from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { TimeOfDay, WeatherType } from '../../types/portfolio';
@@ -12,16 +12,6 @@ export function SkyAndClouds({ timeOfDay, weather }: {
   const paused = usePortfolioStore(s => s.animationsPaused);
   const flock = useRef<Group>(null);
   const time = useRef(0);
-  const stars = useMemo(() => {
-    const points = new Float32Array(360);
-    for (let i = 0; i < points.length; i += 3) {
-      points[i] = Math.sin(i * 37) * 9;
-      points[i + 1] = 2 + 5 * Math.abs(Math.sin(i * 16.7));
-      points[i + 2] = -12;
-    }
-    return points;
-  }, []);
-
   useFrame((_, delta) => {
     if (!flock.current || paused) return;
     time.current += Math.min(delta, 0.1);
@@ -33,22 +23,7 @@ export function SkyAndClouds({ timeOfDay, weather }: {
   });
 
   if (weather !== 'sunny' && weather !== 'cloudy') return null;
-  if (timeOfDay === 'night') {
-    return weather === 'sunny' ? (
-      <group>
-        <points>
-          <bufferGeometry>
-            <bufferAttribute attach="attributes-position" args={[stars, 3]} />
-          </bufferGeometry>
-          <pointsMaterial fog={false} size={.048} color="#fffbe2" />
-        </points>
-        <mesh position={[-1.35, 6.18, -11]}>
-          <circleGeometry args={[.29, 36]} />
-          <meshBasicMaterial color="#fffae2" fog={false} toneMapped={false} />
-        </mesh>
-      </group>
-    ) : null;
-  }
+  if (timeOfDay === 'night') return null;
   return (
     <group ref={flock} position={[-3, 2.2, -11]}>
       {[0, .38, -.46].map((x, i) => (

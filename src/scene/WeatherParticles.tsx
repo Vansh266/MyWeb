@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { usePortfolioStore } from '../store/usePortfolioStore';
 import type { SeasonType, WeatherType } from '../types/portfolio';
@@ -9,7 +9,7 @@ interface WeatherParticlesProps {
   season: SeasonType;
 }
 
-const PARTICLE_COUNT = 260;
+const PARTICLE_COUNT = window.innerWidth < 640 ? 110 : 260;
 
 export function WeatherParticles({ weather, season }: WeatherParticlesProps) {
   const pointsRef = useRef<THREE.Points>(null);
@@ -25,6 +25,23 @@ export function WeatherParticles({ weather, season }: WeatherParticlesProps) {
       : showAutumnLeaves
       ? 'leaves'
       : 'none';
+
+  const sprite = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 48;
+    const ctx = canvas.getContext('2d')!;
+    ctx.translate(24, 24);
+    ctx.rotate(activeMode === 'leaves' ? -.7 : .15);
+    ctx.scale(activeMode === 'rain' ? .14 : activeMode === 'leaves' ? .52 : 1, 1);
+    const soft = ctx.createRadialGradient(0, 0, 0, 0, 0, 23);
+    soft.addColorStop(0, 'white');
+    soft.addColorStop(.5, '#ffffffcd');
+    soft.addColorStop(1, '#ffffff00');
+    ctx.fillStyle = soft;
+    ctx.fillRect(-24, -24, 48, 48);
+    return new THREE.CanvasTexture(canvas);
+  }, [activeMode]);
+  useEffect(() => () => sprite.dispose(), [sprite]);
 
   const { positions, speeds } = useMemo(() => {
     let seed = 42;
@@ -78,7 +95,7 @@ export function WeatherParticles({ weather, season }: WeatherParticlesProps) {
       : '#9ec5ff';
 
   const size =
-    activeMode === 'snow' ? 0.085 : activeMode === 'leaves' ? 0.095 : 0.045;
+    activeMode === 'snow' ? 6 : activeMode === 'leaves' ? 11 : 14;
 
   return (
     <points ref={pointsRef}>
@@ -93,7 +110,9 @@ export function WeatherParticles({ weather, season }: WeatherParticlesProps) {
         size={size}
         transparent
         opacity={activeMode === 'rain' ? 0.65 : 0.88}
-        sizeAttenuation
+        map={sprite}
+        depthWrite={false}
+        sizeAttenuation={false}
       />
     </points>
   );

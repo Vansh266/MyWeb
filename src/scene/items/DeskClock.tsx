@@ -1,158 +1,66 @@
-import { Html, RoundedBox, Shadow } from '@react-three/drei';
+import { RoundedBox, Shadow, useCursor } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef, useState, useEffect } from 'react';
-import * as THREE from 'three';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasTexture, Color, MeshBasicMaterial, SRGBColorSpace } from 'three';
+import { useDeskTime } from '../../store/useDeskTime';
+import { getEffectiveTime, usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 
-function paintDial() {
+function display(digits: string, period: string, preview: boolean) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 512;
+  canvas.width = 768;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-  ctx.translate(256, 256);
-  const paper = ctx.createRadialGradient(0, 0, 140, 0, 0, 256);
-  paper.addColorStop(0, '#fff3d2');
-  paper.addColorStop(1, '#cfaa73');
-  ctx.fillStyle = paper;
-  ctx.fillRect(-256, -256, 512, 512);
-  ctx.fillStyle = '#392716';
-  ctx.font = 'bold 56px Georgia, serif';
+  ctx.fillStyle = '#20292c';
+  ctx.fillRect(0, 0, 768, 256);
+  ctx.fillStyle = '#fff5dc';
   ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < 60; i++) {
-    const angle = i * Math.PI / 30;
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.fillRect(-2, -231, 4, i % 5 ? 9 : 21);
-    ctx.restore();
-    if (i % 5 === 0) {
-      ctx.fillText(String(i / 5 || 12), Math.sin(angle) * 175, -Math.cos(angle) * 175 + 4);
-    }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  ctx.font = 'bold 166px Consolas, monospace';
+  ctx.fillText(digits, 267, 180, 489);
+  ctx.fillStyle = preview ? '#ffd28c' : '#b9e6d8';
+  ctx.font = 'bold 86px system-ui';
+  ctx.fillText(period, 636, 139);
+  ctx.font = 'bold 35px system-ui';
+  ctx.fillText(preview ? 'PREVIEW' : 'LOCAL', 636, 194);
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
-interface DeskClockProps {
-  config: DeskItemConfig;
-}
 
-export function DeskClock({ config }: DeskClockProps) {
-  const dial = useMemo(() => paintDial(), []);
-  useEffect(() => () => dial.dispose(), [dial]);
-  const hourHandRef = useRef<THREE.Group>(null);
-  const minuteHandRef = useRef<THREE.Group>(null);
-  const secondHandRef = useRef<THREE.Group>(null);
-  const [hovered, setHovered] = useState(false);
-  const [timeLabel, setTimeLabel] = useState(() =>
-    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  );
-
-  useEffect(() => {
-    if (!hovered) return;
-    const timer = window.setInterval(() => {
-      setTimeLabel(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [hovered]);
-
-  useFrame(() => {
-    const now = new Date();
-    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-    const minutes = now.getMinutes() + seconds / 60;
-    const hours = (now.getHours() % 12) + minutes / 60;
-
-    if (secondHandRef.current) {
-      secondHandRef.current.rotation.z = -(seconds / 60) * Math.PI * 2;
-    }
-    if (minuteHandRef.current) {
-      minuteHandRef.current.rotation.z = -(minutes / 60) * Math.PI * 2;
-    }
-    if (hourHandRef.current) {
-      hourHandRef.current.rotation.z = -(hours / 12) * Math.PI * 2;
-    }
+export function DeskClock({ config }: { config: DeskItemConfig }) {
+  const { digits, period, preview, toggle } = useDeskTime();
+  const [hovered, hover] = useState(false);
+  const screen = useRef<MeshBasicMaterial>(null);
+  const mode = getEffectiveTime(usePortfolioStore(s => s.timeOverride));
+  const tint = useMemo(() => new Color(mode === 'night' ? '#ffd9ae' : '#ffffff'), [mode]);
+  const texture = useMemo(() => display(digits, period, preview), [digits, period, preview]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  useCursor(hovered);
+  useFrame((_, dt) => {
+    screen.current!.color.lerp(tint, usePortfolioStore.getState().animationsPaused ? 1 : 1 - Math.exp(-4 * dt));
   });
 
   return (
-    <group
-      position={config.position}
-      scale={config.scale}
-      onClick={e => { e.stopPropagation(); setHovered(true); }}
-      rotation={config.rotation ?? [0, 0, 0]}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setTimeLabel(
-          new Date().toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit',
-          })
-        );
-        setHovered(true);
-        document.body.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        document.body.style.cursor = 'auto';
-      }}
-    >
-      <Shadow position={[0, .001, 0]} scale={[.55, .38, 1]} opacity={.74} />
-      <RoundedBox args={[.31, .05, .18]} radius={.018} position={[0, .025, 0]} castShadow receiveShadow>
-
-        <meshStandardMaterial color="#3d312a" roughness={0.6} />
+    <group position={config.position} rotation={config.rotation} scale={config.scale}
+      onPointerOver={e => { e.stopPropagation(); hover(true); }}
+      onPointerOut={() => hover(false)}
+      onClick={e => { e.stopPropagation(); toggle(); }}>
+      <Shadow position={[0,.001,0]} scale={[.79,.38,1]} opacity={.65} />
+      <RoundedBox args={[.43,.035,.146]} position={[0,.018,0]} radius={.015}>
+        <meshStandardMaterial color="#363b3b" />
       </RoundedBox>
-
-      {/* Clock Body */}
-      <group position={[0, .203, 0]} rotation-x={-.46}>
-        <mesh position={[0, 0, .032]}>
-          <torusGeometry args={[.154, .015, 12, 48]} />
-          <meshStandardMaterial color="#e1ad58" metalness={.24} />
+      <group position={[0,.123,0]} rotation-x={-.62}>
+        <RoundedBox args={[.55,.205,.118]} radius={.033} smoothness={3} castShadow>
+          <meshStandardMaterial color={hovered ? '#646f70' : '#343a3d'} roughness={.83} />
+        </RoundedBox>
+        <mesh position={[0,0,.0595]}>
+          <planeGeometry args={[.476,.158]} />
+          <meshBasicMaterial ref={screen} map={texture} toneMapped={false} />
         </mesh>
-        <mesh position={[0, 0, .052]}>
-          <sphereGeometry args={[.012, 16, 8]} />
-          <meshStandardMaterial color="#cf8d37" />
-        </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[.167, .167, .07, 48]} />
-          <meshStandardMaterial color="#2b574f" metalness={.18} roughness={0.35} />
-        </mesh>
-
-        {/* Clock Face */}
-        <mesh position={[0, 0, 0.036]}>
-          <circleGeometry args={[0.14, 28]} />
-          <meshStandardMaterial map={dial} roughness={.8} />
-        </mesh>
-
-        {/* Hour Hand */}
-        <group ref={hourHandRef} position={[0, 0, 0.041]}>
-          <mesh position={[0, 0.035, 0]}>
-            <boxGeometry args={[0.014, 0.07, 0.005]} />
-            <meshStandardMaterial color="#222222" />
-          </mesh>
-        </group>
-
-        {/* Minute Hand */}
-        <group ref={minuteHandRef} position={[0, 0, 0.044]}>
-          <mesh position={[0, 0.05, 0]}>
-            <boxGeometry args={[0.01, 0.1, 0.005]} />
-            <meshStandardMaterial color="#222222" />
-          </mesh>
-        </group>
-
-        {/* Second Hand */}
-        <group ref={secondHandRef} position={[0, 0, 0.047]}>
-          <mesh position={[0, 0.052, 0]}>
-            <boxGeometry args={[0.004, 0.11, 0.004]} />
-            <meshStandardMaterial color="#c0392b" />
-          </mesh>
-        </group>
+        <RoundedBox args={[.073,.014,.038]} position={[.16,.105,0]} radius={.006}>
+          <meshStandardMaterial color="#889390" />
+        </RoundedBox>
       </group>
-
-      {hovered && (
-        <Html position={[0, 0.4, 0]} center style={{ pointerEvents: 'none' }}>
-          <div className="canvas-tooltip">
-            {config.label} • {timeLabel}
-          </div>
-        </Html>
-      )}
     </group>
   );
 }

@@ -1,5 +1,7 @@
+import { CloudIntro } from './CloudIntro';
+import { RoomLighting } from './RoomLighting';
 import { Canvas } from '@react-three/fiber';
-import { Component, type ReactNode } from 'react';
+import { Component, Suspense, type ReactNode } from 'react';
 import { ENVIRONMENT_PALETTES } from '../config/environment';
 import {
   getEffectiveSeason,
@@ -35,9 +37,6 @@ export function SceneRoot() {
   const weather = getEffectiveWeather(weatherOverride, season);
   const palette = ENVIRONMENT_PALETTES[timeOfDay];
 
-  const isStormy = weather === 'stormy';
-  const sunMultiplier = isStormy ? 0.32 : weather === 'sunny' ? 1.65 : 0.65;
-
   return (
     <div className="canvas-container" aria-hidden="true">
       <WebGLErrorBoundary
@@ -48,46 +47,18 @@ export function SceneRoot() {
         }
       >
         <Canvas
-          shadows
-          dpr={[1, 1.75]}
+          shadows="percentage"
+          dpr={[1, window.innerWidth < 640 ? 1.25 : 1.6]}
           camera={{ position: [0, 1.65, 0.95], fov: 50, near: 0.1, far: 60 }}
         >
           <color attach="background" args={[palette.fogColor]} />
           <fog attach="fog" args={[palette.fogColor, 10, 30]} />
 
-          <ambientLight
-            color={palette.ambientColor}
-            intensity={palette.ambientIntensity}
-          />
-          <directionalLight
-            position={[-3.5, 5.5, -4.5]}
-            shadow-normalBias={0.004}
-            shadow-intensity={.68}
-            shadow-radius={3}
-            color={palette.sunColor}
-            intensity={palette.sunIntensity * sunMultiplier}
-            castShadow
-            shadow-mapSize-width={1024}
-            shadow-mapSize-height={1024}
-            shadow-camera-near={0.5}
-            shadow-camera-far={20}
-            shadow-camera-left={-4}
-            shadow-camera-right={4}
-            shadow-camera-top={4}
-            shadow-camera-bottom={-4}
-          />
-          <directionalLight position={[-4, 1, 2]} color={palette.windowGlow} intensity={palette.isDarkTheme ? .65 : 1.55} />
-          <hemisphereLight
-            args={[
-              palette.windowGlow,
-              '#3d2c20',
-              palette.isDarkTheme ? 0.32 : 0.5,
-            ]}
-          />
-
+          <RoomLighting palette={palette} weather={weather} />
           <CameraRig />
+          <CloudIntro timeOfDay={timeOfDay} weather={weather} season={season} />
           <WindowView timeOfDay={timeOfDay} weather={weather} season={season} />
-          <DeskScene />
+          <Suspense fallback={null}><DeskScene /></Suspense>
         </Canvas>
       </WebGLErrorBoundary>
     </div>

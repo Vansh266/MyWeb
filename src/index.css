@@ -63,6 +63,7 @@ select {
 }
 
 .skip-link:focus-visible {
+  pointer-events: auto;
   position: fixed;
   top: 12px;
   left: 12px;
@@ -88,7 +89,7 @@ html {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #33628a url('/window/meadow.jpg') center / cover no-repeat;
+  background: #75b5e5 url('/window/cloud.png') center / cover no-repeat;
 }
 
 .canvas-tooltip {
@@ -151,6 +152,8 @@ html {
   pointer-events: none;
 }
 
+.scroll-stages { height: 600svh; }
+.stage-window { position: fixed; inset: 0; }
 .stage {
   min-height: 100svh;
 }
@@ -178,7 +181,6 @@ html {
 }
 
 .stage-window {
-  position: relative;
   padding-top: 16svh;
 }
 
@@ -204,6 +206,7 @@ html {
 }
 
 .scroll-cue {
+  color: #fffbea;
   position: absolute;
   bottom: 7svh;
   left: 50%;
@@ -460,7 +463,7 @@ html {
 }
 
 .desk-time {
-  cursor: default;
+  cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
 
@@ -474,4 +477,30 @@ html {
     height: 1px;
     overflow: hidden;
   }
+}
+
+html:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stages { height: 200svh; }
+}
+
+.hud-btn { transition: color .55s, background-color .55s, border-color .55s; min-height: 42px; }
+.idea-art { width: 100%; max-height: 58svh; object-fit: contain; margin: 12px auto; display: block; }
+.item-dialog, .diary-dialog { max-height: 92svh; overscroll-behavior: contain; }
+.item-paper .diary-topbar { position: sticky; top: 0; background: var(--bg-paper); }
+.diary-paper { background-image: linear-gradient(90deg, #95744426, transparent 6%); }
+.diary-body { transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .diary-body { animation: leaf .36s ease-out; }
+  @keyframes leaf { from { transform: perspective(850px) rotateY(-32deg); opacity: .3; } }
+}
+@media (max-width: 540px) {
+  .hud-header { inset: 10px 8px auto; }
+  .hud-bar > .hud-btn { padding: 5px 8px; min-width: 38px; justify-content: center; font-size: 12px; }
+  .diary-paper, .item-paper { padding: 15px; }
+}
+
+@media (max-width: 360px) {
+  .hud-bar { gap: 3px; }
+  .hud-bar > .hud-btn { padding-inline: 6px; }
 }

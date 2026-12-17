@@ -72,7 +72,7 @@ export function DiaryReaderOverlay() {
           </button>
         </div>
 
-        <article className="diary-body">
+        <article key={page.id} className="diary-body">
           {page.numberLabel && (
             <span className="diary-year">Chapter {page.numberLabel}</span>
           )}
@@ -198,7 +198,7 @@ export function DiaryReaderOverlay() {
             </ul>
           )}
 
-          {/* 06. CONTACT */}
+          {/* Contact links close the About Me page. */}
           {page.contacts && (
             <ul className="diary-toc-list">
               {page.contacts.map((c) => (

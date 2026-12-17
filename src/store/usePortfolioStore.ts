@@ -34,28 +34,17 @@ const prefersReducedMotion =
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
-  timeOverride: 'afternoon',
+  timeOverride: 'auto',
   weatherOverride: 'auto',
   seasonOverride: 'auto',
-  lampOn: false,
+  lampOn: resolveAutoTimeOfDay() === 'night',
   diaryOpen: false,
   activePageIndex: 0,
   inspectedItemId: null,
   scrollProgress: 0,
   animationsPaused: prefersReducedMotion,
 
-  setTimeOverride: (timeOverride) =>
-    set((state) => {
-      const effectiveTime =
-        timeOverride === 'auto' ? resolveAutoTimeOfDay() : timeOverride;
-      return {
-        timeOverride,
-        lampOn:
-          effectiveTime === 'night' || effectiveTime === 'evening'
-            ? true
-            : state.lampOn,
-      };
-    }),
+  setTimeOverride: (timeOverride) => set({ timeOverride }),
 
   setWeatherOverride: (weatherOverride) => set({ weatherOverride }),
 
