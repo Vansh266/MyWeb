@@ -8,7 +8,7 @@ export function RoomLighting({ palette, weather }: { palette: EnvironmentPalette
   const group = useRef<Group>(null);
   const resolution = useThree(s => s.size.width < 640 ? 512 : 1024);
   const lights = useMemo(() => {
-    const sun = weather === 'stormy' ? .32 : weather === 'sunny' ? 1.45 : .65;
+    const sun = weather === 'stormy' ? .32 : weather === 'sunny' ? 1.78 : .65;
     return [
       { color: new Color(palette.ambientColor), strength: palette.ambientIntensity },
       { color: new Color(palette.sunColor), strength: palette.sunIntensity * sun },
@@ -30,11 +30,11 @@ export function RoomLighting({ palette, weather }: { palette: EnvironmentPalette
   return (
     <group ref={group}>
       <ambientLight />
-      <directionalLight position={[-3.5, 5.5, -4.5]} castShadow
-        shadow-normalBias={.004} shadow-intensity={.58} shadow-radius={3}
+      <directionalLight position={[-3.2, 4.7, -4.5]} castShadow
+        shadow-normalBias={.004} shadow-intensity={.77} shadow-radius={3}
         shadow-mapSize-width={resolution} shadow-mapSize-height={resolution}
-        shadow-camera-far={20} shadow-camera-left={-4} shadow-camera-right={4}
-        shadow-camera-top={4} shadow-camera-bottom={-4} />
+        shadow-camera-far={20} shadow-camera-left={-2.9} shadow-camera-right={2.9}
+        shadow-camera-top={3} shadow-camera-bottom={-3} />
       <directionalLight position={[-4, 1, 2]} />
       <hemisphereLight groundColor="#3d2c20" />
     </group>

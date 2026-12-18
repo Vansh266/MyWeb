@@ -38,6 +38,7 @@ function WindowIntro() {
 
 export function App() {
   // Refresh auto presets when local time changes, including after returning to a hidden tab.
+  const busy = usePortfolioStore(s => s.diaryOpen || s.phase !== 'desk');
   const [, refresh] = useState(() => new Date().getHours());
   useEffect(() => {
     const tick = () => refresh(new Date().getHours());
@@ -84,7 +85,7 @@ export function App() {
   return (
     <div className="app-shell">
       <SceneRoot />
-      <HudControls />
+      {!busy && <HudControls />}
 
       <main id="main-content" className="scroll-stages" tabIndex={-1}>
         <section className="stage stage-window" aria-label="Open Window View">

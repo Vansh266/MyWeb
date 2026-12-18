@@ -26,9 +26,9 @@ export function Curtain({ side, width, wind }: { side: number; width: number; wi
       const fold = u * 27 + .75 * Math.sin(u * 8 + drop * 3) + breeze;
       const gather = Math.sin(Math.PI * drop);
       const shade = .5 - .5 * Math.sin(fold);
-      color.setXYZ(i, 1 - .45 * shade, .98 - .4 * shade, 1 - .14 * shade);
+      color.setXYZ(i, 1 - .51 * shade, .94 - .37 * shade, .78 - .19 * shade);
       position.setXYZ(i,
-        (u - .5) * (.46 - .14 * gather) + side * (.052 * gather - .095 * breeze),
+        (u - .5) * (.52 - .16 * gather) + side * (.052 * gather - .095 * breeze),
         1.09 - 2.36 * drop + .028 * drop * Math.cos(fold),
         .26 + .082 * THREE.MathUtils.smoothstep(drop, .65, .81) + .039 * Math.sin(fold) + .012 * Math.cos(fold * 2) + .095 * breeze
       );
@@ -39,7 +39,7 @@ export function Curtain({ side, width, wind }: { side: number; width: number; wi
   });
 
   return (
-    <mesh position={[side * width * .94, 0, 0]} scale={[width, 1, 1]} receiveShadow>
+    <mesh position={[side * width * .916, 0, 0]} scale={[width, 1, 1]} receiveShadow>
       <planeGeometry ref={cloth} args={[1, 2.36, 56, 22]} />
       <meshStandardMaterial map={getLinenTexture()} color="#fff9f2" vertexColors transparent opacity={.94} side={THREE.DoubleSide} roughness={1} />
     </mesh>

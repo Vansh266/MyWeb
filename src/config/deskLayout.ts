@@ -1,8 +1,8 @@
 import type { DeskItemConfig } from '../types/portfolio';
 
 export const diaryPlacement = {
-  desktop: { z: .2, scale: 1 },
-  compact: { z: .18, scale: .87 },
+  desktop: { z: .36, scale: .88 },
+  compact: { z: .35, scale: .78 },
 };
 
 /**
@@ -16,10 +16,10 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     type: 'lamp',
     label: 'Desk Lamp',
     description: 'Click to switch warm desk lighting on or off.',
-    position: [.93, 0, -.38],
-    compact: { position: [.29, 0, -.61], scale: .9 },
+    position: [1.5, 0, -.29],
+    compact: { position: [.56, 0, -1.08], scale: .71 },
     rotation: [0, -.38, 0],
-    scale: 1,
+    scale: .91,
     enabled: true,
     interactive: true,
   },
@@ -27,11 +27,11 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     id: 'desk-clock',
     type: 'clock',
     label: 'Desk Clock',
-    description: 'Switch between morning and night, or return to local time.',
-    position: [0, 0, -.59],
-    compact: { position: [-.065, 0, -.44], scale: .72 },
+    description: 'Switch lighting while keeping local time.',
+    position: [.735, 0, -.59],
+    compact: { position: [.16, 0, -.37], scale: .77 },
     rotation: [0, 0, 0],
-    scale: 1,
+    scale: .86,
     enabled: true,
     interactive: true,
   },
@@ -40,10 +40,10 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     type: 'papers',
     label: 'Project Ideas & Notes',
     description: 'Scattered notes: "Project Ideas", "Experiments", and "Things to Build".',
-    position: [-1.66, 0, -.41],
-    compact: { position: [-.595, 0, -.58], scale: 1.02 },
+    position: [-.95, 0, .36],
+    compact: { position: [-.49, 0, .31], scale: .62 },
     rotation: [0, .22, 0],
-    scale: 1.75,
+    scale: 1.3,
     enabled: true,
     interactive: true,
     details: {
@@ -57,13 +57,3 @@ export const DESK_ITEMS: DeskItemConfig[] = [
     },
   },
 ];
-
-// Anchor the stack to the left frustum edge even on wider tablets.
-export function arrangeItem(base: DeskItemConfig, compact: boolean, aspect: number, scale: number): DeskItemConfig {
-  const item = compact && base.compact ? { ...base, ...base.compact } : base;
-  if (base.type !== 'papers') return item;
-  const [x, y, z] = item.position;
-  const reference = compact ? .46 / .65 : 16 / 9;
-  const edge = x - (aspect / scale - reference) * (compact ? .89 : 1.06);
-  return { ...item, position: [Math.max(-3 / scale, edge), y, z] };
-}

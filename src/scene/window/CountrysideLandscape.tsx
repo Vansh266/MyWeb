@@ -1,99 +1,64 @@
-import { useTexture } from '@react-three/drei';
-import { useFrame, useThree } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useThree } from '@react-three/fiber';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { usePortfolioStore } from '../../store/usePortfolioStore';
-import type { SeasonType, TimeOfDay, WeatherType } from '../../types/portfolio';
+import { CloudIntro } from '../CloudIntro';
 import { SkyAndClouds } from './SkyAndClouds';
+import { hillsideLight, useHillside, type VistaProps } from './useHillside';
 
-interface VistaProps {
-  timeOfDay: TimeOfDay;
-  season: SeasonType;
-  weather: WeatherType;
-}
-
-const daylight = { morning: '#fff0d8', afternoon: '#ffffff', evening: '#ffab8a', night: '#ffffff' };
-const overcast = { sunny: 0, cloudy: 0.38, rainy: 0.64, stormy: 0.85, snowy: 0.45 };
-const foliage = { spring: '#efffc4', summer: '#ffffff', autumn: '#ff9b44', winter: '#cce0f6' };
-
-export function CountrysideLandscape({ timeOfDay, season, weather }: VistaProps) {
-  const [map, night] = useTexture(['/window/meadow.jpg', '/window/night.jpg'], textures => textures.forEach(texture => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.needsUpdate = true;
-  }));
+export function CountrysideLandscape(props: VistaProps) {
+  const uniforms = useHillside(props);
   const aspect = useThree(s => s.size.width / s.size.height);
-  const paused = usePortfolioStore(s => s.animationsPaused);
-  const material = useRef<THREE.ShaderMaterial>(null);
-  const stormTime = useRef(0);
-  const targets = useMemo(() => ({
-    light: new THREE.Color(daylight[timeOfDay]),
-    leaves: new THREE.Color(foliage[season]),
-    haze: overcast[weather],
-  }), [timeOfDay, season, weather]);
-  const uniforms = useMemo(() => ({
-    painting: { value: map },
-    moonlight: { value: night },
-    dusk: { value: 0 },
-    lightTint: { value: new THREE.Color() },
-    leafTint: { value: new THREE.Color() },
-    haze: { value: 0 },
-    lightning: { value: 0 },
-  }), [map, night]);
-
-  useFrame((_, delta) => {
-    const u = material.current!.uniforms;
-    const fade = paused || !material.current!.userData.ready ? 1 : 1 - Math.exp(-delta * 4);
-    material.current!.userData.ready = true;
-    u.dusk.value = THREE.MathUtils.lerp(u.dusk.value, timeOfDay === 'night' ? 1 : timeOfDay === 'evening' ? .32 : 0, fade);
-    u.lightTint.value.lerp(targets.light, fade);
-    u.leafTint.value.lerp(targets.leaves, fade);
-    u.haze.value = THREE.MathUtils.lerp(u.haze.value, targets.haze, fade);
-    // A single soft pulse in the clouds, disabled with reduced motion.
-    stormTime.current = weather === 'stormy' && !paused
-      ? (stormTime.current + Math.min(delta, .1)) % 8 : 0;
-    u.lightning.value = .085 * Math.exp(-12 * (stormTime.current - 5) ** 2);
-  });
-
-  // Cover the aperture with overscan for pointer movement and the glide to the desk.
-  const image = map.image as HTMLImageElement;
-  const ratio = image.width / image.height;
-  const height = 38.4 * Math.max(1, aspect / ratio);
+  const surface = useMemo(() => {
+    const ratio = 1858 / 1016;
+    const height = 38.4 * Math.max(1, aspect / ratio);
+    const width = height * ratio;
+    // Pan the crop toward the cottage as the opening gets narrower.
+    const center = .316 + .184 * THREE.MathUtils.smoothstep(aspect, .5, ratio);
+    const g = new THREE.PlaneGeometry(1, 1, 96, 96);
+    const { position, uv } = g.attributes;
+    for (let i = 0; i < position.count; i++) {
+      const u = uv.getX(i), v = uv.getY(i);
+      // Project through the window onto a slope below the diagonal skyline.
+      // Keep the roof and the skyline on the far plane to avoid stretching.
+      const belowRidge = .71 - .53 * u - v;
+      const d = 40 - 25 * THREE.MathUtils.smoothstep(belowRidge, 0, .48);
+      position.setXYZ(i, (u-center)*width*d/40, 1.65+(v-.5)*height*d/40, .95-d);
+    }
+    return g;
+  }, [aspect]);
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `
+      varying vec2 st;
+      void main(){
+        st=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader: `
+      ${hillsideLight}
+      varying vec2 st;
+      void main(){
+        vec3 rgb = texture2D(painting,st).rgb;
+        vec3 c = illuminate(rgb);
+        float grass = smoothstep(.04,.28,rgb.g-max(rgb.r,rgb.b));
+        c = mix(c, (c+vec3(c.g*(1.-leafTint.g),0.,0.))*leafTint, grass);
+        if (night > .001) {
+          vec2 cell=st*vec2(340.,186.);
+          float seed=fract(sin(dot(floor(cell),vec2(43.12,73.38)))*16542.);
+          float star=(1.-smoothstep(.02,.23,length(fract(cell)-.5)))*step(.987,seed);
+          c+=vec3(.72,.85,1.)*star*night*(1.-haze)*(1.-smoothstep(.1,.34,rgb.r))*smoothstep(.55,.72,st.y);
+        }
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }`,
+  }), [uniforms]);
+  useEffect(() => () => surface.dispose(), [surface]);
+  useEffect(() => () => material.dispose(), [material]);
   return (
     <group>
-      <mesh position={[0, 1.65 + (height - 38.4) * 0.16, -39]}>
-        <planeGeometry args={[height * ratio, height]} />
-        <shaderMaterial
-          ref={material}
-          uniforms={uniforms}
-          vertexShader={`
-            varying vec2 st;
-            void main() {
-              st = uv;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-            }
-          `}
-          fragmentShader={`
-            uniform sampler2D painting, moonlight;
-            uniform float dusk;
-            uniform vec3 lightTint, leafTint;
-            uniform float haze, lightning;
-            varying vec2 st;
-            void main() {
-              vec3 c = texture2D(painting, st).rgb;
-              float green = smoothstep(.01, .18, c.g - c.b);
-              c = mix(c, (c + vec3(c.g * (1. - leafTint.g), 0., 0.)) * leafTint, green);
-              float luma = dot(c, vec3(.21, .72, .07));
-              c = mix(c, vec3(.38, .49, .62) * (luma * .68 + .1), haze);
-              c = mix(c * lightTint, texture2D(moonlight, st).rgb * (1. - haze * .6), dusk);
-              c = mix(c, vec3(.87,.81,.72), .03 * (1. - dusk));
-              c += lightning * smoothstep(.38, .72, st.y) * luma;
-              gl_FragColor = vec4(c, 1.);
-              #include <colorspace_fragment>
-            }
-          `}
-        />
-      </mesh>
-      <SkyAndClouds timeOfDay={timeOfDay} weather={weather} />
+      <mesh geometry={surface} material={material} />
+      <CloudIntro uniforms={uniforms} weather={props.weather} />
+      <SkyAndClouds timeOfDay={props.timeOfDay} weather={props.weather} />
     </group>
   );
 }

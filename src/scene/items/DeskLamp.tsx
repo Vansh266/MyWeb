@@ -1,10 +1,37 @@
-import { RoundedBox, Shadow, useCursor } from '@react-three/drei';
+import { Shadow, useCursor } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useRef, useState } from 'react';
-import { MathUtils, type MeshStandardMaterial, type PointLight } from 'three';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Vector2, CanvasTexture, SRGBColorSpace, DoubleSide, MathUtils, type MeshStandardMaterial, type PointLight } from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 import { useDeskLayout } from '../deskLayout';
+
+const profile = [
+  [.001,0],[.13,0],[.132,.012],[.116,.03],[.078,.046],[.06,.05],[.06,.058],[.043,.065],
+  [.039,.083],[.057,.108],[.065,.142],[.06,.18],[.043,.206],[.044,.215],[.033,.222],
+  [.032,.247],[.05,.267],[.038,.273],[.028,.291],[.036,.33],[.035,.352],[.022,.389],[.03,.46],
+].map(([r,y])=>new Vector2(r,y));
+
+function linen() {
+  const c=document.createElement('canvas');
+  c.width=1024;
+  c.height=256;
+  const pen=c.getContext('2d')!;
+  const wash=pen.createLinearGradient(0,0,0,256);
+  wash.addColorStop(0,'#d49c60');
+  wash.addColorStop(.42,'#fff1c6');
+  wash.addColorStop(1,'#e9ad67');
+  pen.fillStyle=wash;
+  pen.fillRect(0,0,1024,256);
+  pen.fillStyle='#763b191d';
+  for(let i=0;i<2500;i++) {
+    pen.fillRect(i*19.8%1024,i*i*.4%256,1,78);
+    pen.fillRect(i*17.2%1024,i*3.8%256,40,1);
+  }
+  const map=new CanvasTexture(c);
+  map.colorSpace=SRGBColorSpace;
+  return map;
+}
 
 export function DeskLamp({ config }: { config: DeskItemConfig }) {
   const on = usePortfolioStore(s => s.lampOn);
@@ -14,14 +41,16 @@ export function DeskLamp({ config }: { config: DeskItemConfig }) {
   const light = useRef<PointLight>(null);
   const diffuser = useRef<MeshStandardMaterial>(null);
   const power = useRef(0);
+  const cloth=useMemo(() => linen(),[]);
+  useEffect(()=>()=>cloth.dispose(),[cloth]);
   useCursor(hovered);
 
   useFrame((_, dt) => {
     const target = Number(on);
     power.current = usePortfolioStore.getState().animationsPaused
       ? target : MathUtils.damp(power.current, target, 7, dt);
-    light.current!.intensity = power.current * 1.28 * scale ** 2;
-    diffuser.current!.emissiveIntensity = 3 * power.current;
+    light.current!.intensity = power.current * .86 * scale ** 2;
+    diffuser.current!.emissiveIntensity = 1.75 * power.current;
   });
 
   return (
@@ -30,27 +59,30 @@ export function DeskLamp({ config }: { config: DeskItemConfig }) {
       onPointerOut={() => hover(false)}
       onClick={e => { e.stopPropagation(); toggle(); }}>
       <Shadow position={[0, .002, 0]} scale={[.5, .5, 1]} opacity={.6} />
-      <mesh position={[0, .019, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[.14, .15, .036, 48]} />
-        <meshStandardMaterial color="#41474a" roughness={.86} />
+      <mesh castShadow receiveShadow>
+        <latheGeometry args={[profile,64]} />
+        <meshStandardMaterial color={hovered ? '#71432b' : '#46261d'} roughness={.54} />
       </mesh>
-      <mesh position={[0, .26, -.045]} castShadow>
-        <cylinderGeometry args={[.013, .016, .46, 16]} />
-        <meshStandardMaterial color="#464c4d" />
+      {[[.203,.426],[.139,.72],[.048,.267],[.059,.055]].map(([r,y])=>(
+        <mesh key={y} position-y={y} rotation-x={Math.PI/2}>
+          <torusGeometry args={[r,.005,8,64]} />
+          <meshStandardMaterial color="#9b592c" metalness={.24} roughness={.62} />
+        </mesh>
+      ))}
+      <mesh position-y={.573} castShadow>
+        <cylinderGeometry args={[.139,.203,.294,64,1,true]} />
+        <meshStandardMaterial ref={diffuser} map={cloth} side={DoubleSide} roughness={1}
+          emissiveMap={cloth} emissive="#ffbc56" />
       </mesh>
-      <mesh position={[0, .038, .087]}>
-        <cylinderGeometry args={[.018, .018, .006, 24]} />
-        <meshStandardMaterial color="#e8dfc8" emissive="#ffbf71" emissiveIntensity={on ? .8 : 0} />
+      <mesh position-y={.692} rotation-x={-Math.PI/2}>
+        <circleGeometry args={[.145,64]} />
+        <meshStandardMaterial color="#ead6a7" roughness={1} emissive="#ffce83" emissiveIntensity={on ? 1.4 : 0} />
       </mesh>
-      <group position={[0, .486, .099]} rotation={[-.16, 0, .17]}>
-        <RoundedBox args={[.116, .046, .365]} radius={.022} smoothness={3} castShadow>
-          <meshStandardMaterial color={hovered ? '#667674' : '#353e40'} roughness={.81} />
-        </RoundedBox>
-        <RoundedBox args={[.097, .016, .32]} position={[0, -.022, .012]} radius={.007}>
-          <meshStandardMaterial ref={diffuser} color="#ede5d4" emissive="#ffce80" />
-        </RoundedBox>
-        <pointLight ref={light} position={[-.12, -.096, .115]} color="#ffce8a" distance={3.1 * scale} />
-      </group>
+      <mesh position-y={.49}>
+        <sphereGeometry args={[.047,24,16]} />
+        <meshStandardMaterial color="#fff0d0" emissive="#ffbe64" emissiveIntensity={on?3:0} />
+      </mesh>
+      <pointLight ref={light} position={[0,.385,.035]} color="#ffba65" distance={2.3 * scale} />
     </group>
   );
 }

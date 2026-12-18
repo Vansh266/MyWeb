@@ -1,4 +1,3 @@
-import { CloudIntro } from './CloudIntro';
 import { RoomLighting } from './RoomLighting';
 import { Canvas } from '@react-three/fiber';
 import { Component, Suspense, type ReactNode } from 'react';
@@ -13,6 +12,19 @@ import { CameraRig } from './CameraRig';
 import { DeskScene } from './DeskScene';
 import { WindowView } from './WindowView';
 
+function supportsWebGL() {
+  try {
+    const context = document.createElement('canvas').getContext('webgl2');
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!context;
+  } catch {
+    return false;
+  }
+}
+
+const supported = supportsWebGL();
+if (!supported) usePortfolioStore.setState({ fallback: true });
+
 class WebGLErrorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
   { hasError: boolean }
@@ -21,8 +33,9 @@ class WebGLErrorBoundary extends Component<
   static getDerivedStateFromError() {
     return { hasError: true };
   }
+  componentDidCatch() { usePortfolioStore.setState({ fallback: true }); }
   render() {
-    if (this.state.hasError) return this.props.fallback;
+    if (!supported || this.state.hasError) return this.props.fallback;
     return this.props.children;
   }
 }
@@ -56,7 +69,6 @@ export function SceneRoot() {
 
           <RoomLighting palette={palette} weather={weather} />
           <CameraRig />
-          <CloudIntro timeOfDay={timeOfDay} weather={weather} season={season} />
           <WindowView timeOfDay={timeOfDay} weather={weather} season={season} />
           <Suspense fallback={null}><DeskScene /></Suspense>
         </Canvas>

@@ -17,21 +17,22 @@ let cachedLinen: THREE.CanvasTexture | null = null;
  */
 export function getWoodTexture(): THREE.CanvasTexture {
   if (cachedWood) return cachedWood;
-  const { canvas, ctx } = makeCanvas(256, 256);
+  const { canvas, ctx } = makeCanvas(1024,512);
   if (ctx) {
-    ctx.fillStyle = '#e6b684';
-    ctx.fillRect(0, 0, 256, 256);
-
-    for (let i = 0; i < 90; i++) {
-      const y = (i / 90) * 256;
-      const shade = i % 3 === 0 ? 'rgba(62, 39, 22, 0.18)' : 'rgba(176, 126, 82, 0.14)';
-      ctx.strokeStyle = shade;
-      ctx.lineWidth = 1 + (i % 4);
+    const wash=ctx.createLinearGradient(0,0,120,512);
+    wash.addColorStop(0,'#dbad81');
+    wash.addColorStop(.38,'#facc98');
+    wash.addColorStop(1,'#e4a877');
+    ctx.fillStyle=wash;
+    ctx.fillRect(0,0,1024,512);
+    for (let i=0;i<600;i++) {
+      const y=(i*71.371)%512;
+      const x0=(i*138.11)%1310-300;
+      ctx.strokeStyle=i%4 ? '#77341414' : '#fff1b62b';
+      ctx.lineWidth=.5+i%5*.41;
       ctx.beginPath();
-      ctx.moveTo(0, y);
-      for (let x = 0; x <= 256; x += 32) {
-        const wave = Math.sin(x * 0.03 + i * 0.7) * 4;
-        ctx.lineTo(x, y + wave);
+      for(let x=x0;x<x0+72+i%29*12;x+=9) {
+        ctx.lineTo(x,y+Math.sin(x*.009+y*.11)*3+Math.sin(x*.042+y*.09));
       }
       ctx.stroke();
     }
@@ -54,6 +55,12 @@ export function getLinenTexture(): THREE.CanvasTexture {
     ctx.fillStyle = '#faf4e8';
     ctx.fillRect(0, 0, 128, 128);
 
+    ctx.fillStyle='#9b5039';
+    ctx.fillRect(6,0,2,128);
+    ctx.fillRect(120,0,2,128);
+    ctx.fillStyle='#c59560';
+    ctx.fillRect(10,0,1,128);
+    ctx.fillRect(117,0,1,128);
     ctx.fillStyle = 'rgba(210, 195, 170, 0.18)';
     for (let x = 0; x < 128; x += 4) {
       ctx.fillRect(x, 0, 1, 128);

@@ -1,5 +1,5 @@
 import { useDeskLayout } from '../deskLayout';
-import { arrangeItem, DESK_ITEMS } from '../../config/deskLayout';
+import { DESK_ITEMS } from '../../config/deskLayout';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 import { DeskClock } from './DeskClock';
@@ -26,13 +26,13 @@ function CustomDeskItem({ config }: { config: DeskItemConfig }) {
 }
 
 export function DeskItemRegistry() {
-  const { compact, aspect, scale } = useDeskLayout();
+  const { compact } = useDeskLayout();
   const enabledItems = DESK_ITEMS.filter((item) => item.enabled);
 
   return (
     <group>
       {enabledItems.map((base) => {
-        const item = arrangeItem(base, compact, aspect, scale);
+        const item = compact && base.compact ? { ...base, ...base.compact } : base;
         switch (item.type) {
           case 'lamp':
             return <DeskLamp key={item.id} config={item} />;

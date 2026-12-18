@@ -1,28 +1,40 @@
-import { useEffect, useState } from 'react';
-import { usePortfolioStore } from './usePortfolioStore';
+import { useSyncExternalStore } from 'react';
+import { getEffectiveTime, usePortfolioStore } from './usePortfolioStore';
 
-const hours = { morning: 9, afternoon: 14, evening: 18, night: 21 };
+// Share the minute boundary across the clock, date card and HUD.
+const listeners = new Set<() => void>();
+const minute = () => Math.floor(Date.now() / 60000);
+let timer: number;
+
+function refresh() {
+  window.clearTimeout(timer);
+  listeners.forEach(listener => listener());
+  timer = window.setTimeout(refresh, 60000 - Date.now() % 60000);
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  if (listeners.size === 1) {
+    document.addEventListener('visibilitychange', refresh);
+    refresh();
+  }
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    }
+  };
+}
 
 export function useDeskTime() {
   const mode = usePortfolioStore(s => s.timeOverride);
   const set = usePortfolioStore(s => s.setTimeOverride);
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const tick = () => {
-      const next = new Date();
-      setNow(last => Math.floor(+last / 60000) === Math.floor(+next / 60000) ? last : next);
-    };
-    const timer = window.setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', tick);
-    };
-  }, []);
-  const preview = mode !== 'auto';
-  const hour = preview ? hours[mode] : now.getHours();
+  const now = new Date(useSyncExternalStore(subscribe, minute) * 60000);
+  const hour = now.getHours();
   const digits = (hour % 12 || 12) + ':' + String(now.getMinutes()).padStart(2, '0');
   const period = hour < 12 ? 'AM' : 'PM';
-  const nextMode = period === 'AM' ? 'night' : 'morning';
-  return { preview, digits, period, nextMode, toggle: () => set(nextMode) };
+  const light = getEffectiveTime(mode);
+  const nextMode = light === 'night' || light === 'evening' ? 'morning' : 'night';
+  return { now, digits, period, nextMode, toggle: () => set(nextMode) };
 }

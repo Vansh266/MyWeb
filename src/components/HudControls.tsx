@@ -34,7 +34,7 @@ function DeskControls() {
   return (
     <>
       <button className="hud-btn desk-time" type="button" onClick={clock.toggle}
-        aria-label={`${clock.preview ? 'Preview' : 'Local time'} ${clock.digits} ${clock.period}. Switch environment to ${clock.nextMode} mode.`}>
+        aria-label={`Local time ${clock.digits} ${clock.period}. Switch environment to ${clock.nextMode} mode.`}>
         {clock.digits} {clock.period}
       </button>
       {notes && (
@@ -128,7 +128,7 @@ export function HudControls() {
 
   return (
     <header className="hud-header">
-      <button type="button" onClick={() => openDiary(0)} className="skip-link visually-hidden">
+      <button type="button" onClick={() => { skipToDesk(); openDiary(); }} className="skip-link visually-hidden">
         Skip to portfolio content
       </button>
 
@@ -138,7 +138,7 @@ export function HudControls() {
         )}
         {timeOverride !== 'auto' && (
           <button type="button" className="hud-btn" onClick={() => setTimeOverride('auto')}
-            aria-label="End preview and return to automatic local time">Auto</button>
+            aria-label="Return to automatic lighting">Auto</button>
         )}
         <details className="environment">
           <summary className="hud-btn" aria-label="Environment settings">
@@ -210,7 +210,7 @@ export function HudControls() {
         <button
           type="button"
           className="hud-btn"
-          onClick={() => openDiary(0)}
+          onClick={() => { skipToDesk(); openDiary(); }}
         >
           <BookOpen size={15} aria-hidden="true" />
           <span>Diary</span>

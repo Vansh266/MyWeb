@@ -12,6 +12,9 @@ interface PortfolioState {
   seasonOverride: 'auto' | SeasonType;
   lampOn: boolean;
   diaryOpen: boolean;
+  fallback: boolean;
+  phase: 'desk' | 'pickup' | 'opening' | 'reading' | 'turning' | 'closing' | 'return';
+  displayed: number;
   activePageIndex: number;
   inspectedItemId: string | null;
   scrollProgress: number;
@@ -39,7 +42,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   seasonOverride: 'auto',
   lampOn: resolveAutoTimeOfDay() === 'night',
   diaryOpen: false,
-  activePageIndex: 0,
+  activePageIndex: 1, displayed: 1, phase: 'desk', fallback: false,
   inspectedItemId: null,
   scrollProgress: 0,
   animationsPaused: prefersReducedMotion,
@@ -52,12 +55,12 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
 
   toggleLamp: () => set((state) => ({ lampOn: !state.lampOn })),
 
-  openDiary: (pageIndex = 0) =>
-    set({
+  openDiary: (pageIndex) =>
+    set(state => ({
       diaryOpen: true,
-      activePageIndex: pageIndex,
+      activePageIndex: pageIndex ?? state.activePageIndex,
       inspectedItemId: null,
-    }),
+    })),
 
   closeDiary: () => set({ diaryOpen: false }),
 
