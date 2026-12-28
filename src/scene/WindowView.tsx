@@ -8,7 +8,7 @@ import type { SeasonType, TimeOfDay, WeatherType } from '../types/portfolio';
 import { WeatherParticles } from './WeatherParticles';
 import { CountrysideLandscape } from './window/CountrysideLandscape';
 import { Curtain } from './window/Curtain';
-import { getWoodTexture } from './window/painterlyTextures';
+import { getPlasterTexture, getWoodTexture } from './window/painterlyTextures';
 
 type Triplet = [number, number, number];
 
@@ -109,12 +109,12 @@ export function WindowView({ timeOfDay, weather, season }: WindowViewProps) {
         {[-1, 1].map(side => (
           <group key={side}>
             <mesh position={[side * (width + 4.06), 0, -.04]} receiveShadow>
-              <boxGeometry args={[8, 6, .13]} />
-              <meshStandardMaterial color={wall} />
+              <boxGeometry args={[8, 9, .13]} />
+              <meshStandardMaterial color={wall} map={getPlasterTexture()} />
             </mesh>
-            <mesh position={[0, side * 2.44, -.04]} receiveShadow>
-              <boxGeometry args={[2 * width + .16, 3, .13]} />
-              <meshStandardMaterial color={wall} />
+            <mesh position={[0, side * 4.44, -.04]} receiveShadow>
+              <boxGeometry args={[2 * width + .16, 7, .13]} />
+              <meshStandardMaterial color={wall} map={getPlasterTexture()} />
             </mesh>
             <Rail at={[side * (width + .05), 0, 0]} size={[.1, 1.9, .21]} />
             <Rail at={[0, side * .923, 0]} size={[2 * width, .09, .21]} />

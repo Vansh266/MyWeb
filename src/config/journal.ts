@@ -5,6 +5,7 @@ type Leaf = {
   paragraphs: string[];
   links?: { label: string; href: string }[];
   sketch?: string;
+  project?: boolean;
 };
 
 const ideas = [
@@ -17,10 +18,11 @@ const ideas = [
 
 export const leaves: Leaf[] = [
   { title: 'Contents', paragraphs: [] },
-  ...ideas.map(([title, description, sketch]) => ({ title, paragraphs: [description], sketch })),
+  ...ideas.map(([title, description, sketch]) => ({ title, project:true, paragraphs: [description], sketch })),
   ...DIARY_PAGES.flatMap<Leaf>(page => {
     if (page.kind === 'toc') return [];
     if (page.projects) return page.projects.map(p => ({
+      project: true,
       title: p.title.replace(' (3D Portfolio)', ''),
       paragraphs: [p.description, p.role, p.technologies.join(' · ')],
       links: [

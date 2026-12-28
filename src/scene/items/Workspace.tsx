@@ -1,51 +1,9 @@
-import { RoundedBox, Shadow } from '@react-three/drei';
 import { useMemo } from 'react';
-import { CatmullRomCurve3, Vector3 } from 'three';
 import { useDeskTime } from '../../store/useDeskTime';
-import { almanac, glass, keyboard, usePrint } from './stationery';
-
-type XYZ = [number,number,number];
-
-function Block({at,size,color,r=.006}:{at:XYZ;size:XYZ;color:string;r?:number}) {
-  return <RoundedBox position={at} args={size} radius={r} smoothness={1} castShadow receiveShadow>
-    <meshStandardMaterial color={color} roughness={.85} />
-  </RoundedBox>;
-}
-
-function Round({y,r,h,color,bottom=r}:{y:number;r:number;h:number;color:string;bottom?:number}) {
-  return <mesh position-y={y} castShadow receiveShadow>
-    <cylinderGeometry args={[r,bottom,h,32]} />
-    <meshStandardMaterial color={color} roughness={.82} />
-  </mesh>;
-}
-
-function Contact({w,d=w}:{w:number;d?:number}) {
-  return <Shadow position-y={.002} scale={[w,d,1]} opacity={.62} />;
-}
-
-function Laptop() {
-  const keys=usePrint(useMemo(()=>keyboard(),[]));
-  const screen=usePrint(useMemo(()=>glass(),[]));
-  return <group>
-    <Contact w={1.35} d={.88} />
-    <Block size={[.9,.038,.545]} at={[0,.023,0]} color="#898783" r={.017}/>
-    <Block size={[.894,.012,.54]} at={[0,.042,0]} color="#cbc2b3" />
-    <mesh position={[0,.049,-.062]} rotation-x={-Math.PI/2} receiveShadow>
-      <planeGeometry args={[.811,.317]} />
-      <meshStandardMaterial map={keys} />
-    </mesh>
-    <Block size={[.308,.003,.133]} at={[0,.049,.18]} color="#87837f" />
-    <Block size={[.298,.003,.125]} at={[0,.051,.18]} color="#bab3aa" />
-    <group position={[0,.04,-.25]} rotation-x={-.34}>
-      <Block size={[.896,.526,.033]} at={[0,.263,0]} color="#b9b1a3" r={.016} />
-      <Block size={[.88,.51,.011]} at={[0,.263,.016]} color="#262529" />
-      <mesh position={[0,.27,.022]}>
-        <planeGeometry args={[.84,.46]}/>
-        <meshStandardMaterial map={screen} roughness={.45} />
-      </mesh>
-    </group>
-  </group>;
-}
+import { almanac, usePrint } from './stationery';
+import { Block, Round, Cord, Contact, Spot } from './Props';
+import { Computer } from './Computer';
+import { Shelf, Keepsakes, Wall } from './Room';
 
 function Calendar(){
   const {now}=useDeskTime();
@@ -129,14 +87,6 @@ function Shaker(){
   </group>;
 }
 
-function Cord({points}:{points:XYZ[]}){
-  const path=useMemo(()=>new CatmullRomCurve3(points.map(p=>new Vector3(...p))),[points]);
-  return <mesh castShadow>
-    <tubeGeometry args={[path,points.length*9,.006,7,false]} />
-    <meshStandardMaterial color="#fffcf6" emissive="#ffeed8" emissiveIntensity={.24} />
-  </mesh>;
-}
-
 function Earphones(){
   return <group>
     <Cord points={[[-.29,.01,-.18],[-.31,.009,.03],[-.15,.01,.14],[.13,.01,.17],[.28,.01,.04],[.15,.01,-.04],[-.02,.011,.02],[-.08,.01,.16],[.01,.01,.236],[.19,.01,.21],[.24,.024,.035],[.1,.01,-.16]]}/>
@@ -161,7 +111,7 @@ function Earphones(){
 }
 
 function Mouse(){
-  return <group position={[.656,0,-.039]} rotation-y={-.12}>
+  return <group rotation-y={-.12}>
     <Contact w={.33} d={.44} />
     <mesh position-y={.031} scale={[.087,.044,.14]} castShadow>
       <sphereGeometry args={[1,24,16]}/>
@@ -187,15 +137,27 @@ function Books(){
   </group>;
 }
 
-export function Workspace({compact}:{compact:boolean}){
+export function Workspace(){
   return <>
-    <group position={[0,0,compact?-.93:-.56]} scale={compact ? .79:1}><Laptop /></group>
-    <group position={compact?[-.55,0,-1.13]:[-.827,0,-.744]} scale={compact ? .68:1}><Plant /></group>
-    <group position={compact?[-.56,0,-.499]:[-1.58,0,-.127]} scale={compact ? .74:1}><Shaker /></group>
-    <group position={compact?[-.26,0,-.34]:[-.76,0,-.238]} scale={compact ? .7:1} rotation-y={.19}><Calendar /></group>
-    <group position={compact?[.54,0,-.345]:[1.332,0,.153]} scale={compact ? .76:1}><PenCup/></group>
-    <group position={compact?[.505,0,.376]:[.865,0,.51]} scale={compact ? .54:.96} rotation-y={compact?1.45:.12}><Earphones/></group>
-    {!compact && <Mouse/>}
-    {!compact && <group position={[-1.413,0,-.725]}><Books/></group>}
+    <Wall/>
+    <Shelf/>
+    <Computer/>
+    <Keepsakes/>
+    <Spot name="Plant" at={[1.56,0,-.68]} scale={1.48}><Plant/></Spot>
+    <Spot name="Shaker" at={[-1.65,0,-.16]}><Shaker/></Spot>
+    <Spot name="Calendar" at={[1.651,0,-.318]} angle={-.26}><Calendar/></Spot>
+    <Spot name="Pencil cup" at={[1.766,0,.115]} angle={-.19}><PenCup/></Spot>
+    <Spot name="Mouse" at={[.55,0,.58]}>
+      <Block size={[.64,.016,.67]} at={[.09,.009,.006]} color="#263f40"/>
+      <Block size={[.62,.004,.65]} at={[.09,.018,.006]} color="#72938a"/>
+      <group position-y={.021}><Mouse/></group>
+    </Spot>
+    <Spot name="Earphones" at={[.995,.025,.653]} scale={.78}>
+      <mesh position-y={.022}>
+        <boxGeometry args={[.595,.055,.43]}/><meshBasicMaterial colorWrite={false} depthWrite={false}/>
+      </mesh>
+      <Earphones/>
+    </Spot>
+    <Spot name="Books" at={[-1.654,0,-.68]} scale={.75}><Books/></Spot>
   </>;
 }

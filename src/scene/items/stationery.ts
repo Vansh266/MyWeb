@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 type Pen = CanvasRenderingContext2D;
 
-function surface(w: number, h: number, draw: (c: Pen) => void) {
+export function surface(w: number, h: number, draw: (c: Pen) => void) {
   const canvas=document.createElement('canvas');
   canvas.width=w;
   canvas.height=h;
@@ -87,14 +87,14 @@ export function almanac(year: number, month: number, day: number) {
 
 export function keyboard() {
   return surface(1120,420,c=>{
-    c.fillStyle='#4a4743'; c.fillRect(0,0,1120,420);
+    c.fillStyle='#655347'; c.fillRect(0,0,1120,420);
     const rows=['1234567890-=','QWERTYUIOP[]',"ASDFGHJKL;'",'ZXCVBNM,./'];
     const key=(x:number,y:number,w:number,text:string)=>{
-      c.fillStyle='#17181a';
+      c.fillStyle='#a38c72';
       c.beginPath(); c.roundRect(x,y,w,72,8); c.fill();
-      c.fillStyle='#34343a';
+      c.fillStyle=w>70?'#c6b59c':'#f5e6cb';
       c.beginPath(); c.roundRect(x+2,y+1,w-4,63,7); c.fill();
-      c.fillStyle='#f5e5cd'; c.font='21px sans-serif'; c.textAlign='center';
+      c.fillStyle='#473a32'; c.font='21px sans-serif'; c.textAlign='center';
       c.fillText(text,x+w/2,y+39);
     };
     rows.forEach((row,i)=>{
@@ -107,17 +107,5 @@ export function keyboard() {
     ['fn','ctrl','alt','cmd','','cmd','alt','‹','›'].forEach((s,i)=>{
       key(8+i*84+(i>4?354:0),333,i===4?432:78,s);
     });
-  });
-}
-
-export function glass() {
-  return surface(850,480,c=>{
-    const tint=c.createLinearGradient(0,0,850,450);
-    tint.addColorStop(0,'#494341'); tint.addColorStop(.65,'#1f242b'); tint.addColorStop(1,'#101a20');
-    c.fillStyle=tint; c.fillRect(0,0,850,480);
-    c.transform(1,0,-.42,1,0,0);
-    c.fillStyle='#ffeaba18';
-    c.fillRect(181,0,164,480);
-    c.fillRect(366,0,38,480);
   });
 }

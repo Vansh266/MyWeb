@@ -12,7 +12,7 @@ export function RoomLighting({ palette, weather }: { palette: EnvironmentPalette
     return [
       { color: new Color(palette.ambientColor), strength: palette.ambientIntensity },
       { color: new Color(palette.sunColor), strength: palette.sunIntensity * sun },
-      { color: new Color(palette.windowGlow), strength: palette.isDarkTheme ? .65 : 1.55 },
+      { color: new Color(palette.windowGlow), strength: palette.isDarkTheme ? 1.07 : 1.39 },
       { color: new Color(palette.windowGlow), strength: palette.isDarkTheme ? .32 : .5 },
     ];
   }, [palette, weather]);
@@ -30,12 +30,12 @@ export function RoomLighting({ palette, weather }: { palette: EnvironmentPalette
   return (
     <group ref={group}>
       <ambientLight />
-      <directionalLight position={[-3.2, 4.7, -4.5]} castShadow
+      <directionalLight position={[4.2, 4.7, -3.5]} castShadow
         shadow-normalBias={.004} shadow-intensity={.77} shadow-radius={3}
         shadow-mapSize-width={resolution} shadow-mapSize-height={resolution}
-        shadow-camera-far={20} shadow-camera-left={-2.9} shadow-camera-right={2.9}
+        shadow-camera-far={20} shadow-camera-left={-5} shadow-camera-right={2.9}
         shadow-camera-top={3} shadow-camera-bottom={-3} />
-      <directionalLight position={[-4, 1, 2]} />
+      <directionalLight position={[-2, 1, 4]} />
       <hemisphereLight groundColor="#3d2c20" />
     </group>
   );

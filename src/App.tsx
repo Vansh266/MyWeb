@@ -1,3 +1,5 @@
+import { Studio } from './components/Studio';
+import { useStudio } from './store/useStudio';
 import { stageProgress, timeline } from './config/cameraTimeline';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -38,6 +40,7 @@ function WindowIntro() {
 
 export function App() {
   // Refresh auto presets when local time changes, including after returning to a hidden tab.
+  const inRoom = useStudio(s=>s.view==='room');
   const busy = usePortfolioStore(s => s.diaryOpen || s.phase !== 'desk');
   const [, refresh] = useState(() => new Date().getHours());
   useEffect(() => {
@@ -85,11 +88,12 @@ export function App() {
   return (
     <div className="app-shell">
       <SceneRoot />
-      {!busy && <HudControls />}
+      {!busy && inRoom && <HudControls />}
+      <Studio />
 
       <main id="main-content" className="scroll-stages" tabIndex={-1}>
         <section className="stage stage-window" aria-label="Open Window View">
-          <WindowIntro />
+          {!busy && inRoom && <WindowIntro />}
         </section>
 
         <section className="stage" aria-label="Interactive Desk" />

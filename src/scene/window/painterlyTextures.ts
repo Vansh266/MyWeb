@@ -78,3 +78,27 @@ export function getLinenTexture(): THREE.CanvasTexture {
   cachedLinen = tex;
   return tex;
 }
+
+let plaster: THREE.CanvasTexture | undefined;
+
+export function getPlasterTexture() {
+  if (plaster) return plaster;
+  const {canvas,ctx}=makeCanvas(512,512);
+  if(ctx){
+    ctx.fillStyle='#fff9ec';
+    ctx.fillRect(0,0,512,512);
+    // Short irregular strokes, with a fixed seed so the wall stays still on resize.
+    const random=THREE.MathUtils.seededRandom;
+    random(110);
+    for(let i=0;i<26000;i++) {
+      const x=random()*512, y=random()*512;
+      ctx.fillStyle=i%2?'#bd8b6219':'#8752360e';
+      ctx.fillRect(x,y,1+random()*6,1+random()*1.2);
+    }
+  }
+  plaster=new THREE.CanvasTexture(canvas);
+  plaster.wrapS=plaster.wrapT=THREE.RepeatWrapping;
+  plaster.repeat.set(4,4);
+  plaster.colorSpace=THREE.SRGBColorSpace;
+  return plaster;
+}

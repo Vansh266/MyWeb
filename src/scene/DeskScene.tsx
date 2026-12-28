@@ -1,42 +1,13 @@
 import { RoundedBox } from '@react-three/drei';
-import { useMemo, useRef, useEffect } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { MathUtils, MeshStandardMaterial } from 'three';
+import { Group, MathUtils, MeshStandardMaterial } from 'three';
 import { getEffectiveTime, usePortfolioStore } from '../store/usePortfolioStore';
 import { DiaryBook } from './DiaryBook';
 import { DeskItemRegistry } from './items/DeskItemRegistry';
 import { Workspace } from './items/Workspace';
 import { useDeskLayout } from './deskLayout';
 import { getWoodTexture } from './window/painterlyTextures';
-
-// Bentwood backrest. Bow the rail away from the seat and dip the ends.
-function Chair() {
-  const rail = useMemo(() => {
-    const g = new RoundedBoxGeometry(.97,.265,.052,6,.023);
-    const p = g.attributes.position;
-    for (let i=0; i<p.count; i++) {
-      const bend = p.getX(i)**2;
-      p.setZ(i,p.getZ(i)-.49*bend);
-      p.setY(i,p.getY(i)-.22*bend);
-    }
-    g.computeVertexNormals();
-    return g;
-  }, []);
-  useEffect(() => () => rail.dispose(), [rail]);
-  return <group position={[.075,0,1.3]} rotation-y={-.085}>
-    <mesh position-y={.114} geometry={rail} castShadow receiveShadow>
-      <meshStandardMaterial map={getWoodTexture()} color="#9b6345" roughness={.75}/>
-    </mesh>
-    {[-1,1].map(side=><mesh key={side} position={[side*.403,-.48,-.077]} castShadow>
-      <cylinderGeometry args={[.035,.028,1.18,16]}/>
-      <meshStandardMaterial color="#593a2a"/>
-    </mesh>)}
-    <RoundedBox args={[.94,.085,.796]} position={[0,-.43,-.394]} radius={.04} receiveShadow castShadow>
-      <meshStandardMaterial color="#394844" />
-    </RoundedBox>
-  </group>;
-}
 
 function WritingDesk({width,depth}:{width:number;depth:number}) {
   const board = useRef<MeshStandardMaterial>(null);
@@ -53,7 +24,7 @@ function WritingDesk({width,depth}:{width:number;depth:number}) {
   const drawer=Math.min(.8,width*.27);
   return <group>
     <RoundedBox position-y={-.045} args={[width,.09,depth]} radius={.017} smoothness={2} receiveShadow castShadow>
-      <meshStandardMaterial ref={board} map={getWoodTexture()} color="#d7a180" roughness={.92}
+      <meshStandardMaterial ref={board} map={getWoodTexture()} color="#dda98a" roughness={.92}
         userData={{sun}} onBeforeCompile={shader=>{
           shader.uniforms.sun = sun;
           shader.vertexShader='varying vec3 boardPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',
@@ -61,7 +32,7 @@ function WritingDesk({width,depth}:{width:number;depth:number}) {
           shader.fragmentShader='varying vec3 boardPoint; uniform float sun;\n'+shader.fragmentShader.replace(
             '#include <color_fragment>',`
               #include <color_fragment>
-              float x = boardPoint.x - .54 * boardPoint.z;
+              float x = boardPoint.x + .54 * boardPoint.z;
               float pane = smoothstep(-1.52,-1.46,x)*(1.-smoothstep(.78,.83,x));
               pane *= smoothstep(.026,.058,abs(x+.47));
               float beam = pane * smoothstep(-.06,-.015,boardPoint.y);
@@ -91,7 +62,7 @@ function WritingDesk({width,depth}:{width:number;depth:number}) {
       <boxGeometry args={[width-drawer*2-.16,.18,.12]}/>
       <meshStandardMaterial map={getWoodTexture()} color="#b46f53"/>
     </mesh>
-    {[-.7,-.61,.28].map(y=><mesh key={y} position={[0,y,-1.065]} receiveShadow>
+    {[-.7,-.61,.23].map(y=><mesh key={y} position={[0,y,-1.065]} receiveShadow>
       <boxGeometry args={[11,.056,.035]}/>
       <meshStandardMaterial color="#ae7756" map={getWoodTexture()}/>
     </mesh>)}
@@ -103,16 +74,17 @@ function WritingDesk({width,depth}:{width:number;depth:number}) {
 }
 
 export function DeskScene() {
-  const { scale,compact } = useDeskLayout();
+  const { originX,originY } = useDeskLayout();
+  const root=useRef<Group>(null);
+  useFrame(({camera})=>{
+    root.current!.visible = camera.userData.stage!=='cloud-intro' && camera.userData.stage!=='cloud-traversal';
+  });
   return (
-    <group>
-      <WritingDesk width={compact?2.55:3.82*scale} depth={compact?2.12:2.03} />
-      {!compact && <Chair />}
+    <group ref={root} position={[originX,originY,0]}>
+      <WritingDesk width={3.82} depth={2.03} />
       <DiaryBook />
-      <group scale={scale}>
-        <DeskItemRegistry />
-        <Workspace compact={compact}/>
-      </group>
+      <DeskItemRegistry />
+      <Workspace />
     </group>
   );
 }

@@ -63,7 +63,7 @@ export function DeskClock({ config }: { config: DeskItemConfig }) {
       <RoundedBox args={[.43,.035,.146]} position={[0,.018,0]} radius={.015}>
         <meshStandardMaterial color="#363b3b" />
       </RoundedBox>
-      <group position={[0,.123,0]} rotation-x={-.62}>
+      <group position={[0,.123,0]} rotation-x={-.31}>
         <RoundedBox args={[.55,.205,.118]} radius={.019} smoothness={3} castShadow>
           <meshStandardMaterial color={hovered ? '#646f70' : '#1e1c24'} roughness={.83} />
         </RoundedBox>

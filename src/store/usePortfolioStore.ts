@@ -40,7 +40,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   timeOverride: 'auto',
   weatherOverride: 'auto',
   seasonOverride: 'auto',
-  lampOn: resolveAutoTimeOfDay() === 'night',
+  lampOn: ['evening','night'].includes(resolveAutoTimeOfDay()),
   diaryOpen: false,
   activePageIndex: 1, displayed: 1, phase: 'desk', fallback: false,
   inspectedItemId: null,

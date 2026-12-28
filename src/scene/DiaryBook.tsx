@@ -22,9 +22,9 @@ export function DiaryBook() {
   useEffect(() => () => inset.dispose(), [inset]);
   const diaryOpen = usePortfolioStore((s) => s.diaryOpen);
   const openDiary = usePortfolioStore((s) => s.openDiary);
-  const { aspect, compact, scale } = useDeskLayout();
-  const placement = compact ? diaryPlacement.compact : diaryPlacement.desktop;
-  const home = scale * placement.scale;
+  const { aspect, originX, originY } = useDeskLayout();
+  const placement = diaryPlacement;
+  const home = placement.scale;
   const root = useRef<THREE.Group>(null);
   const contact = useRef<THREE.Group>(null);
   const elapsed = useRef(0);
@@ -59,9 +59,9 @@ export function DiaryBook() {
     const pitch = -camera.rotation.x;
     book.scale.setScalar(lerp(home,size,lift));
     book.position.set(
-      single ? 0 : .36*size*open,
-      lerp(.036*home,camera.position.y-Math.sin(pitch)*d,lift)+.095*Math.sin(lift*Math.PI),
-      lerp(placement.z*scale,camera.position.z-Math.cos(pitch)*d,lift)
+      lerp(placement.x,camera.position.x-originX+(single ? 0 : .36*size*open),lift),
+      lerp(.036*home,camera.position.y-originY-Math.sin(pitch)*d,lift)+.095*Math.sin(lift*Math.PI),
+      lerp(placement.z,camera.position.z-Math.cos(pitch)*d,lift)
     );
     book.rotation.x = (Math.PI/2-pitch)*lift;
     book.rotation.y = -.095*(1-lift);
@@ -72,7 +72,7 @@ export function DiaryBook() {
   }, -1);
 
   return <>
-    <group ref={contact} position={[0,.003,placement.z*scale]}>
+    <group ref={contact} position={[placement.x,.003,placement.z]}>
       <Shadow scale={[1.21,1.52,1]} opacity={.55} />
     </group>
     <group ref={root}

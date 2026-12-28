@@ -1,11 +1,12 @@
-import { useThree } from '@react-three/fiber';
-import { useEffect, useMemo } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { CloudIntro } from '../CloudIntro';
 import { SkyAndClouds } from './SkyAndClouds';
 import { hillsideLight, useHillside, type VistaProps } from './useHillside';
 
 export function CountrysideLandscape(props: VistaProps) {
+  const painting = useRef<THREE.Mesh>(null);
   const uniforms = useHillside(props);
   const aspect = useThree(s => s.size.width / s.size.height);
   const surface = useMemo(() => {
@@ -54,9 +55,15 @@ export function CountrysideLandscape(props: VistaProps) {
   }), [uniforms]);
   useEffect(() => () => surface.dispose(), [surface]);
   useEffect(() => () => material.dispose(), [material]);
+  // Offset the distant slope slightly as the viewer moves left, keeping grass
+  // in view below the clouds through the narrower slice of the window.
+  useFrame(({camera})=>{
+    const offset=THREE.MathUtils.smoothstep(-camera.position.x,.12,1.14+.94*aspect);
+    painting.current!.position.y=offset*3.8;
+  });
   return (
     <group>
-      <mesh geometry={surface} material={material} />
+      <mesh ref={painting} geometry={surface} material={material} />
       <CloudIntro uniforms={uniforms} weather={props.weather} />
       <SkyAndClouds timeOfDay={props.timeOfDay} weather={props.weather} />
     </group>

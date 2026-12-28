@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Vector2, CanvasTexture, SRGBColorSpace, DoubleSide, MathUtils, type MeshStandardMaterial, type PointLight } from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
-import { useDeskLayout } from '../deskLayout';
 
 const profile = [
   [.001,0],[.13,0],[.132,.012],[.116,.03],[.078,.046],[.06,.05],[.06,.058],[.043,.065],
@@ -37,7 +36,7 @@ export function DeskLamp({ config }: { config: DeskItemConfig }) {
   const on = usePortfolioStore(s => s.lampOn);
   const toggle = usePortfolioStore(s => s.toggleLamp);
   const [hovered, hover] = useState(false);
-  const { scale } = useDeskLayout();
+  const scale = config.scale ?? 1;
   const light = useRef<PointLight>(null);
   const diffuser = useRef<MeshStandardMaterial>(null);
   const power = useRef(0);
