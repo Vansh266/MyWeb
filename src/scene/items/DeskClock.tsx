@@ -1,158 +1,83 @@
-import { Html, RoundedBox, Shadow } from '@react-three/drei';
+import { RoundedBox, Shadow, useCursor } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef, useState, useEffect } from 'react';
-import * as THREE from 'three';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasTexture, Color, MeshBasicMaterial, SRGBColorSpace } from 'three';
+import { useDeskTime } from '../../store/useDeskTime';
+import { getEffectiveTime, usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 
-function paintDial() {
+function display(digits: string, period: string) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 512;
+  canvas.width = 768;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-  ctx.translate(256, 256);
-  const paper = ctx.createRadialGradient(0, 0, 140, 0, 0, 256);
-  paper.addColorStop(0, '#fff3d2');
-  paper.addColorStop(1, '#cfaa73');
-  ctx.fillStyle = paper;
-  ctx.fillRect(-256, -256, 512, 512);
-  ctx.fillStyle = '#392716';
-  ctx.font = 'bold 56px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < 60; i++) {
-    const angle = i * Math.PI / 30;
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.fillRect(-2, -231, 4, i % 5 ? 9 : 21);
-    ctx.restore();
-    if (i % 5 === 0) {
-      ctx.fillText(String(i / 5 || 12), Math.sin(angle) * 175, -Math.cos(angle) * 175 + 4);
+  ctx.fillStyle = '#100e18';
+  ctx.fillRect(0,0,768,256);
+  ctx.fillStyle = '#ff1739';
+  ctx.shadowColor = '#ff002f';
+  ctx.shadowBlur = 9;
+  ctx.font = 'bold 48px system-ui';
+  ctx.fillText(period,22,124);
+  const segments=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+  const bar=new Path2D('M0 0L12 -12H76L88 0L76 12H12Z');
+  [...digits.padStart(5)].forEach((char,i) => {
+    const x=144+i*146-(i>2?78:0);
+    if(char===':') {
+      for(const y of [86,148]) ctx.fillRect(x, y, 24, 24);
+    } else if(char!==' ') {
+      const bars=[[2,34,0],[94,36,1],[94,130,1],[2,222,0],[-2,130,1],[-2,36,1],[2,128,0]];
+      for(const key of segments[Number(char)]) {
+        const [dx,y,vertical]=bars[key.charCodeAt(0)-97];
+        ctx.save();
+        ctx.translate(x+dx,y);
+        ctx.rotate(vertical*Math.PI/2);
+        ctx.fill(bar);
+        ctx.restore();
+      }
     }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  });
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
-interface DeskClockProps {
-  config: DeskItemConfig;
-}
 
-export function DeskClock({ config }: DeskClockProps) {
-  const dial = useMemo(() => paintDial(), []);
-  useEffect(() => () => dial.dispose(), [dial]);
-  const hourHandRef = useRef<THREE.Group>(null);
-  const minuteHandRef = useRef<THREE.Group>(null);
-  const secondHandRef = useRef<THREE.Group>(null);
-  const [hovered, setHovered] = useState(false);
-  const [timeLabel, setTimeLabel] = useState(() =>
-    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  );
-
-  useEffect(() => {
-    if (!hovered) return;
-    const timer = window.setInterval(() => {
-      setTimeLabel(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [hovered]);
-
-  useFrame(() => {
-    const now = new Date();
-    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-    const minutes = now.getMinutes() + seconds / 60;
-    const hours = (now.getHours() % 12) + minutes / 60;
-
-    if (secondHandRef.current) {
-      secondHandRef.current.rotation.z = -(seconds / 60) * Math.PI * 2;
-    }
-    if (minuteHandRef.current) {
-      minuteHandRef.current.rotation.z = -(minutes / 60) * Math.PI * 2;
-    }
-    if (hourHandRef.current) {
-      hourHandRef.current.rotation.z = -(hours / 12) * Math.PI * 2;
-    }
+export function DeskClock({ config }: { config: DeskItemConfig }) {
+  const { digits, period, toggle } = useDeskTime();
+  const [hovered, hover] = useState(false);
+  const screen = useRef<MeshBasicMaterial>(null);
+  const mode = getEffectiveTime(usePortfolioStore(s => s.timeOverride));
+  const tint = useMemo(() => new Color(mode === 'night' ? '#ffd9ae' : '#ffffff'), [mode]);
+  const texture = useMemo(() => display(digits, period), [digits, period]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  useCursor(hovered);
+  useFrame((_, dt) => {
+    screen.current!.color.lerp(tint, usePortfolioStore.getState().animationsPaused ? 1 : 1 - Math.exp(-4 * dt));
   });
 
   return (
-    <group
-      position={config.position}
-      scale={config.scale}
-      onClick={e => { e.stopPropagation(); setHovered(true); }}
-      rotation={config.rotation ?? [0, 0, 0]}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setTimeLabel(
-          new Date().toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit',
-          })
-        );
-        setHovered(true);
-        document.body.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => {
-        setHovered(false);
-        document.body.style.cursor = 'auto';
-      }}
-    >
-      <Shadow position={[0, .001, 0]} scale={[.55, .38, 1]} opacity={.74} />
-      <RoundedBox args={[.31, .05, .18]} radius={.018} position={[0, .025, 0]} castShadow receiveShadow>
-
-        <meshStandardMaterial color="#3d312a" roughness={0.6} />
+    <group position={config.position} rotation={config.rotation} scale={config.scale}
+      onPointerOver={e => { e.stopPropagation(); hover(true); }}
+      onPointerOut={() => hover(false)}
+      onClick={e => { e.stopPropagation(); toggle(); }}>
+      <Shadow position={[0,.001,0]} scale={[.79,.38,1]} opacity={.65} />
+      <RoundedBox args={[.43,.035,.146]} position={[0,.018,0]} radius={.015}>
+        <meshStandardMaterial color="#363b3b" />
       </RoundedBox>
-
-      {/* Clock Body */}
-      <group position={[0, .203, 0]} rotation-x={-.46}>
-        <mesh position={[0, 0, .032]}>
-          <torusGeometry args={[.154, .015, 12, 48]} />
-          <meshStandardMaterial color="#e1ad58" metalness={.24} />
+      <group position={[0,.123,0]} rotation-x={-.31}>
+        <RoundedBox args={[.55,.205,.118]} radius={.019} smoothness={3} castShadow>
+          <meshStandardMaterial color={hovered ? '#646f70' : '#1e1c24'} roughness={.83} />
+        </RoundedBox>
+        <mesh position={[-.024,0,.0595]}>
+          <planeGeometry args={[.468,.17]} />
+          <meshBasicMaterial ref={screen} map={texture} toneMapped={false} />
         </mesh>
-        <mesh position={[0, 0, .052]}>
-          <sphereGeometry args={[.012, 16, 8]} />
-          <meshStandardMaterial color="#cf8d37" />
-        </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[.167, .167, .07, 48]} />
-          <meshStandardMaterial color="#2b574f" metalness={.18} roughness={0.35} />
-        </mesh>
-
-        {/* Clock Face */}
-        <mesh position={[0, 0, 0.036]}>
-          <circleGeometry args={[0.14, 28]} />
-          <meshStandardMaterial map={dial} roughness={.8} />
-        </mesh>
-
-        {/* Hour Hand */}
-        <group ref={hourHandRef} position={[0, 0, 0.041]}>
-          <mesh position={[0, 0.035, 0]}>
-            <boxGeometry args={[0.014, 0.07, 0.005]} />
-            <meshStandardMaterial color="#222222" />
+        {[-.055,0,.055].map(y=>(
+          <mesh key={y} position={[.239,y,.06]} rotation-x={Math.PI/2}>
+            <cylinderGeometry args={[.014,.016,.009,20]} />
+            <meshStandardMaterial color="#474450" />
           </mesh>
-        </group>
-
-        {/* Minute Hand */}
-        <group ref={minuteHandRef} position={[0, 0, 0.044]}>
-          <mesh position={[0, 0.05, 0]}>
-            <boxGeometry args={[0.01, 0.1, 0.005]} />
-            <meshStandardMaterial color="#222222" />
-          </mesh>
-        </group>
-
-        {/* Second Hand */}
-        <group ref={secondHandRef} position={[0, 0, 0.047]}>
-          <mesh position={[0, 0.052, 0]}>
-            <boxGeometry args={[0.004, 0.11, 0.004]} />
-            <meshStandardMaterial color="#c0392b" />
-          </mesh>
-        </group>
+        ))}
       </group>
-
-      {hovered && (
-        <Html position={[0, 0.4, 0]} center style={{ pointerEvents: 'none' }}>
-          <div className="canvas-tooltip">
-            {config.label} • {timeLabel}
-          </div>
-        </Html>
-      )}
     </group>
   );
 }

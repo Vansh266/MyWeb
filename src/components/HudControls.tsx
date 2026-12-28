@@ -15,8 +15,9 @@ import {
   Sunrise,
   Sunset,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { DESK_ITEMS } from '../config/portfolio';
+import { useDeskTime } from '../store/useDeskTime';
+import { skipToDesk, stageProgress, timeline } from '../config/cameraTimeline';
+import { DESK_ITEMS } from '../config/deskLayout';
 import {
   getEffectiveSeason,
   getEffectiveTime,
@@ -29,16 +30,13 @@ const notes = DESK_ITEMS.find(item => item.type === 'papers' && item.enabled);
 
 function DeskControls() {
   const inspect = usePortfolioStore(s => s.setInspectedItemId);
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const interval = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
+  const clock = useDeskTime();
   return (
     <>
-      <time className="hud-btn desk-time" aria-label={`Local time ${now.toLocaleTimeString()}`}>
-        {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-      </time>
+      <button className="hud-btn desk-time" type="button" onClick={clock.toggle}
+        aria-label={`Local time ${clock.digits} ${clock.period}. Switch environment to ${clock.nextMode} mode.`}>
+        {clock.digits} {clock.period}
+      </button>
       {notes && (
         <button className="hud-btn" type="button" onClick={() => inspect(notes.id)} aria-label={notes.label}>
           <NotebookPen size={16} aria-hidden="true" />
@@ -50,7 +48,7 @@ function DeskControls() {
 }
 
 export function HudControls() {
-  const atDesk = usePortfolioStore(s => s.scrollProgress > .86);
+  const atDesk = usePortfolioStore(s => stageProgress(s.scrollProgress) >= timeline.desk);
   const timeOverride = usePortfolioStore((s) => s.timeOverride);
   const weatherOverride = usePortfolioStore((s) => s.weatherOverride);
   const seasonOverride = usePortfolioStore((s) => s.seasonOverride);
@@ -130,12 +128,18 @@ export function HudControls() {
 
   return (
     <header className="hud-header">
-      <a href="#main-content" className="skip-link visually-hidden">
+      <button type="button" onClick={() => { skipToDesk(); openDiary(); }} className="skip-link visually-hidden">
         Skip to portfolio content
-      </a>
+      </button>
 
       <nav className="hud-bar" aria-label="Environment and diary controls">
-        {atDesk && <DeskControls />}
+        {atDesk ? <DeskControls /> : (
+          <button type="button" className="hud-btn" onClick={skipToDesk}>Skip to desk</button>
+        )}
+        {timeOverride !== 'auto' && (
+          <button type="button" className="hud-btn" onClick={() => setTimeOverride('auto')}
+            aria-label="Return to automatic lighting">Auto</button>
+        )}
         <details className="environment">
           <summary className="hud-btn" aria-label="Environment settings">
             <SlidersHorizontal size={17} />
@@ -206,7 +210,7 @@ export function HudControls() {
         <button
           type="button"
           className="hud-btn"
-          onClick={() => openDiary(0)}
+          onClick={() => { skipToDesk(); openDiary(); }}
         >
           <BookOpen size={15} aria-hidden="true" />
           <span>Diary</span>

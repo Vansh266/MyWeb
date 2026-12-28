@@ -1,5 +1,5 @@
 import { useDeskLayout } from '../deskLayout';
-import { DESK_ITEMS } from '../../config/portfolio';
+import { DESK_ITEMS } from '../../config/deskLayout';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import type { DeskItemConfig } from '../../types/portfolio';
 import { DeskClock } from './DeskClock';

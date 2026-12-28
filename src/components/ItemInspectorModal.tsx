@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { DESK_ITEMS } from '../config/portfolio';
+import { DESK_ITEMS } from '../config/deskLayout';
 import { usePortfolioStore } from '../store/usePortfolioStore';
 
 export function ItemInspectorModal() {
@@ -46,6 +46,10 @@ export function ItemInspectorModal() {
               <X size={18} aria-hidden="true" />
             </button>
           </div>
+          {item.type === 'papers' && (
+            <img className="idea-art" src="/desk/ideas.jpg"
+              alt="Project Ideas watercolor of an open window, meadow, leafy branch, color swatches and notebook" />
+          )}
           <p className="item-desc">{item.description}</p>
           {item.details?.items && (
             <ul className="diary-highlights">

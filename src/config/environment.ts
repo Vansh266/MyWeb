@@ -53,11 +53,11 @@ export const ENVIRONMENT_PALETTES: Record<TimeOfDay, EnvironmentPalette> = {
     skyTop: '#2d2b5f',
     skyBottom: '#ff8a5b',
     fogColor: '#d47c6a',
-    sunColor: '#ff9666',
+    sunColor: '#ffbd86',
     sunIntensity: 1.35,
-    ambientColor: '#a67b9c',
+    ambientColor: '#c9b2b4',
     ambientIntensity: 0.58,
-    windowGlow: '#ffad7d',
+    windowGlow: '#ffdaae',
     isDarkTheme: true,
   },
   night: {
@@ -66,9 +66,13 @@ export const ENVIRONMENT_PALETTES: Record<TimeOfDay, EnvironmentPalette> = {
     fogColor: '#0f1a33',
     sunColor: '#a8c5ff',
     sunIntensity: 0.48,
-    ambientColor: '#2c4166',
-    ambientIntensity: 0.34,
+    ambientColor: '#889ec9',
+    ambientIntensity: 0.72,
     windowGlow: '#2c4875',
     isDarkTheme: true,
   },
 };
+
+export function windStrength(weather: WeatherType) {
+  return weather === 'stormy' ? 1.7 : weather === 'rainy' ? 1.3 : .8;
+}

@@ -1,4 +1,4 @@
-import type { DeskItemConfig, DiaryPage } from '../types/portfolio';
+import type { DiaryPage } from '../types/portfolio';
 
 export const PORTFOLIO_OWNER = {
   name: 'VANSH',
@@ -9,64 +9,10 @@ export const PORTFOLIO_OWNER = {
 };
 
 /**
- * Modular Desk Items Registry
- * ---------------------------
- * Add, remove, reposition, or toggle `enabled` / `interactive` for any desk object.
- */
-export const DESK_ITEMS: DeskItemConfig[] = [
-  {
-    id: 'desk-lamp',
-    type: 'lamp',
-    label: 'Desk Lamp',
-    description: 'Click to switch warm desk lighting on or off.',
-    position: [-.98, 0, -.34],
-    compact: { position: [-.32, 0, -.64], scale: .72 },
-    rotation: [0, 0.45, 0],
-    scale: 1,
-    enabled: true,
-    interactive: true,
-  },
-  {
-    id: 'desk-clock',
-    type: 'clock',
-    label: 'Desk Clock',
-    description: 'Displays your current local time.',
-    position: [.93, 0, -.38],
-    compact: { position: [.29, 0, -.61], scale: .9 },
-    rotation: [0, -0.38, 0],
-    scale: 1,
-    enabled: true,
-    interactive: true,
-  },
-  {
-    id: 'project-ideas-papers',
-    type: 'papers',
-    label: 'Project Ideas & Notes',
-    description: 'Scattered notes: "Project Ideas", "Experiments", and "Things to Build".',
-    position: [.88, 0, .36],
-    compact: { position: [.07, 0, .91], scale: .82 },
-    rotation: [0, -0.18, 0],
-    scale: 1,
-    enabled: true,
-    interactive: true,
-    details: {
-      title: 'Project Ideas • Experiments • Things to Build',
-      items: [
-        'Project Ideas — Interactive WebGL room with live weather & ambient soundscapes',
-        'Experiments — Painterly Ghibli-inspired GLSL foliage & cloud shaders',
-        'Things to Build — Keyboard-first spatial storytelling toolkit',
-        'Sketchbook — Procedural botanicals and cozy desk miniatures',
-      ],
-
-    },
-  },
-];
-
-/**
  * Diary Pages
  * -----------
  * Page 0 is CONTENTS (primary navigation).
- * Pages 1..6 correspond to 01 Projects through 06 Contact.
+ * Pages 1..5 end with About Me and contact details.
  */
 export const DIARY_PAGES: DiaryPage[] = [
   {
@@ -183,14 +129,6 @@ export const DIARY_PAGES: DiaryPage[] = [
       'Enjoy learning shaders, procedural environments, and accessible frontend architecture.',
       'Always tinkering with new ideas in my sketchbook and turning them into real tools.',
     ],
-  },
-  {
-    id: 'contact',
-    kind: 'contact',
-    numberLabel: '06',
-    title: 'Contact',
-    subtitle: "Let's Connect",
-    summary: 'Whether you want to collaborate, chat about 3D web, or say hello:',
     contacts: [
       {
         label: 'Email',
